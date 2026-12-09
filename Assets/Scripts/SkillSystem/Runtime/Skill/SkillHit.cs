@@ -339,7 +339,11 @@ namespace Jinhyeong_SkillSystem.Skill
             {
                 scaled *= 1f + mod.VsDebuffDamageMul;
             }
-            bool died = d.TakeDamage(scaled, _config.Caster);
+            // 치명타 — 파츠 CritChance 로만 생긴다. 배율 = 기본 + 파츠 CritDamage
+            bool crit = mod != null && mod.CritChanceAdd > 0f && UnityEngine.Random.value < mod.CritChanceAdd;
+            if (crit)
+                scaled *= CommonConfig.Combat.CritMultiplier + mod.CritDamageAdd;
+            bool died = d.TakeDamage(scaled, _config.Caster, crit);
 
             // 적중 버스트 — 스킬 색 파편. 플레이어 쪽 피격 스파크는 Damageable 이 낸다
             string key = _config.PoolKey;

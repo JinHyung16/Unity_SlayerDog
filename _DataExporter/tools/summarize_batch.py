@@ -7,7 +7,7 @@
 import csv, os, sys, statistics
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "Temp", "runloop_results.tsv")
 NAMES = ["시바", "진돗개", "아키타", "차우차우", "퍼그", "셰퍼드", "푸들", "허스키", "비글", "닥스훈트"]
 

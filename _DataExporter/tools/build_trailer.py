@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 import os, sys, shutil, subprocess
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CLIPS = os.path.join(ROOT, "Temp", "clips")
 WORK = os.path.join(ROOT, "Temp", "trailer_frames")
 STEAM = os.path.join(ROOT, "Docs", "steam")

@@ -28,14 +28,41 @@ namespace Jinhyeong_Character
         private Vector3 _velocity;
         private Vector3 _followPos;
 
-        // 화면 흔들림 (트라우마 0~1, 제곱으로 세기). 플레이어 피격 · 보스 등장 · 보스 처치에만 쓴다
+        // 화면 흔들림 (트라우마 0~1, 제곱으로 세기). 플레이어 피격 · 보스 등장 · 보스 · 엘리트 처치에만 쓴다
+        // 사건마다 더한다 — 겹친 피격이 한 번보다 세게 읽힌다. 세기는 설정(ShakeSettings)이 곱한다
         private const float ShakeMax = 0.35f;
         private const float ShakeDecay = 2.2f;
         private static float _trauma;
 
         public static void Shake(float amount)
         {
-            _trauma = Mathf.Clamp01(Mathf.Max(_trauma, amount));
+            _trauma = Mathf.Clamp01(_trauma + amount);
+        }
+
+        // 히트스톱. 복구는 이 카메라의 LateUpdate 가 실제 시간으로 한다 — 카메라가 없으면 시작하지 않는다
+        // 일시정지(0) · 하네스 배속(≠1) 중이면 건드리지 않는다. 겹치면 더 늦게 끝나는 쪽을 따른다
+        private static float _hitStopUntil;
+        private static bool _hitStopping;
+
+        public static void HitStop(float seconds)
+        {
+            if (Active == null)
+                return;
+            if (_hitStopping == false && Time.timeScale != 1f)
+                return;
+            _hitStopUntil = Mathf.Max(_hitStopUntil, Time.unscaledTime + seconds);
+            _hitStopping = true;
+            Time.timeScale = CommonConfig.Combat.HitStopTimeScale;
+        }
+
+        private static void EndHitStop()
+        {
+            if (_hitStopping == false)
+                return;
+            _hitStopping = false;
+            // 그사이 레벨업 · 일시정지가 0 으로 바꿨으면 그쪽이 주인이다
+            if (Time.timeScale == CommonConfig.Combat.HitStopTimeScale)
+                Time.timeScale = 1f;
         }
         private Camera _gameCamera;
         private Camera _uiCamera;
@@ -84,6 +111,7 @@ namespace Jinhyeong_Character
                 Active = null;
             GameEvents.OnPlayerSpawned -= HandlePlayerSpawned;
             GameEvents.OnPlayerDespawned -= HandlePlayerDespawned;
+            EndHitStop();
         }
 
         private void HandlePlayerSpawned(Player p)
@@ -105,6 +133,9 @@ namespace Jinhyeong_Character
 
         private void LateUpdate()
         {
+            if (_hitStopping && Time.unscaledTime >= _hitStopUntil)
+                EndHitStop();
+
             if (_target == null)
                 return;
 
@@ -116,7 +147,7 @@ namespace Jinhyeong_Character
             Vector3 offset = Vector3.zero;
             if (_trauma > 0f && Time.timeScale > 0f)
             {
-                float s = _trauma * _trauma * ShakeMax;
+                float s = _trauma * _trauma * ShakeMax * ShakeSettings.Strength;
                 float t = Time.unscaledTime * 32f;
                 offset = transform.right * (Mathf.PerlinNoise(t, 0.3f) - 0.5f) * 2f * s
                          + transform.up * (Mathf.PerlinNoise(0.7f, t) - 0.5f) * 2f * s;

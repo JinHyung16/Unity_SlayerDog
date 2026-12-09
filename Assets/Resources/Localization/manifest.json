@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
-  "bundleVersion": "20261020-084435",
-  "createdUtc": "2026-10-20T08:44:35Z",
-  "sourceLabel": "csv:C:\\jinhyeong_project\\Unity_SkillSystem_Module\\Assets\\Localize",
+  "bundleVersion": "20261114-162235",
+  "createdUtc": "2026-11-14T16:22:35Z",
+  "sourceLabel": "csv:C:\\jinhyeong_project\\Unity_SlayerDog\\Assets\\Localize",
   "sourceLanguage": "Korean",
   "fallbackBaked": true,
   "languages": [
@@ -13,8 +13,8 @@
       "fallbackId": null,
       "fontAddress": null,
       "file": "Korean.json",
-      "entryCount": 785,
-      "hash": "250c08b71833cbd4197dfd9dda4c09b60b1e48abd945f467c3a6804eb371b802"
+      "entryCount": 787,
+      "hash": "c5b4ef31b4e7bb018041b114ed85e1c1663fd9d053e87837fe16addf70140c08"
     },
     {
       "id": "English",
@@ -23,8 +23,8 @@
       "fallbackId": "Korean",
       "fontAddress": null,
       "file": "English.json",
-      "entryCount": 785,
-      "hash": "34dc6b34d8adb6def7b56a09a6cb1f5e63c97d59dbd020177bbb263562c39c92"
+      "entryCount": 787,
+      "hash": "8aef0e5fae922f15417744b66894d32c8e9b08383e2cd1ef19a1970c3078a377"
     }
   ],
   "tables": [

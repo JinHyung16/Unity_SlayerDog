@@ -22,7 +22,7 @@ import wave
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-DST = r"C:\jinhyeong_project\Unity_SkillSystem_Module\Assets\Resources\Sfx"
+DST = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")), "Assets", "Resources", "Sfx")
 RATE = 22050
 
 

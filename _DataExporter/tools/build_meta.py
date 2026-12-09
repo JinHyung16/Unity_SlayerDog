@@ -12,7 +12,7 @@
 import os, sys, hashlib, json
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # 생성기가 쓰는 출력 배율 표. {"Assets/_Art/FX/fx_paw": 4, ...}. 없으면 전부 1
 SCALE_FILE = os.path.join(ROOT, "_DataExporter", "_art_scale.json")
 # [주의] 이 스크립트는 .meta 를 «통째로 덮어쓴다» — spriteBorder 도 0 으로 밀린다.
@@ -200,4 +200,5 @@ def main():
     print("meta %d개 작성 (고해상도 %d), GUID 색인 -> %s" % (written, hires, out))
 
 
-main()
+if __name__ == "__main__":
+    main()

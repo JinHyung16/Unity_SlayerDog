@@ -30,6 +30,20 @@ namespace Jinhyeong_UI.Lobby
 
         public event System.Action OnZoomBandChanged;
 
+        private Vector2 _panLimit = new Vector2(float.MaxValue, float.MaxValue);
+
+        // 그래프 밖 허공으로 끌려가지 않게 한다 (그래프 전체 크기의 절반)
+        public void SetBounds(Vector2 graphExtent)
+        {
+            _panLimit = graphExtent * 0.5f;
+        }
+
+        private void ClampPan()
+        {
+            _pan.x = Mathf.Clamp(_pan.x, -_panLimit.x, _panLimit.x);
+            _pan.y = Mathf.Clamp(_pan.y, -_panLimit.y, _panLimit.y);
+        }
+
         public void Bind(RectTransform content)
         {
             _content = content;
@@ -79,6 +93,7 @@ namespace Jinhyeong_UI.Lobby
             {
                 return;
             }
+            ClampPan();
             _content.localScale = new Vector3(_zoom, _zoom, 1f);
             _content.anchoredPosition = _pan * _zoom;
         }

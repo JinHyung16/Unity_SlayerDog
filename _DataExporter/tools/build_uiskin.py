@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 import os, sys, re, hashlib
 sys.stdout.reconfigure(encoding="utf-8")
 
-DST = r"C:\jinhyeong_project\Unity_SkillSystem_Module\Assets\Resources\UI"
+DST = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")), "Assets", "Resources", "UI")
 WHITE = (255, 255, 255, 255)
 
 # 이름: (크기, 9슬라이스 경계, 깎는 폭, 테두리 두께 또는 0=채움, 모양)
@@ -32,7 +32,7 @@ UP = 4
 LIGHT = (255, 255, 255, 255)
 BODY = (226, 226, 230, 255)
 SHADE = (178, 178, 188, 255)
-PREVIEW = r"C:\jinhyeong_project\Unity_SkillSystem_Module\_DataExporter\preview\uiskin"
+PREVIEW = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")), "_DataExporter", "preview", "uiskin")
 
 
 def cut_poly(n, c, inset=0):
@@ -65,21 +65,66 @@ def shade(mask_im):
     return out
 
 
-def draw(size, cut, stroke, shape):
+# 가장자리에서 안으로 1도트씩 (빛 쪽, 그늘 쪽) 밝기. 곱하는 색이 그대로 명암이 된다
+INK, DEEP, MID, HI, MAX = 62, 120, 190, 232, 255
+RINGS = {
+    "frame_big":   [(INK, INK), (MAX, MID), (HI, DEEP), (INK, INK), None, (MID, MID)],   # None = 비치는 틈
+    "frame_small": [(INK, INK), (MAX, MID), (DEEP, INK)],
+    "fill":        [(DEEP, DEEP), (MAX, MID)],
+    "bar":         [(DEEP, DEEP)],
+}
+
+
+def layers(name, stroke):
+    if "slider" in name:
+        return RINGS["bar"]
+    if not stroke:
+        return RINGS["fill"]
+    return RINGS["frame_big" if "big" in name else "frame_small"]
+
+
+def draw(name, size, cut, stroke, shape):
     n = size // UP
     c = max(1, cut // UP)
-    s = max(1, stroke // UP) if stroke else 0
-    mask = Image.new("L", (n, n), 0)
-    d = ImageDraw.Draw(mask)
-    if shape == "circle":
-        d.ellipse([0, 0, n - 1, n - 1], fill=255)
-        if s:
-            d.ellipse([s, s, n - 1 - s, n - 1 - s], fill=0)
-    else:
-        d.polygon(cut_poly(n, c), fill=255)
-        if s:
-            d.polygon(cut_poly(n, c, s), fill=0)
-    return shade(mask).resize((size, size), Image.NEAREST)
+    rings = layers(name, stroke)
+
+    def mask(inset):
+        m = Image.new("1", (n, n), 0)
+        d = ImageDraw.Draw(m)
+        if shape == "circle":
+            d.ellipse([inset, inset, n - 1 - inset, n - 1 - inset], fill=1)
+        else:
+            d.polygon(cut_poly(n, c, inset), fill=1)
+        return m.load()
+
+    out = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    o = out.load()
+    steps = rings + ([] if stroke else [(HI, HI)])
+    for i, ring in enumerate(steps):
+        m = mask(i)
+        for y in range(n):
+            for x in range(n):
+                if not m[x, y]:
+                    continue
+                if ring is None:
+                    o[x, y] = (0, 0, 0, 0)
+                else:
+                    v = ring[0] if x + y < n - 1 else ring[1]
+                    o[x, y] = (v, v, min(255, v + 4), 255)
+    if stroke:
+        m = mask(len(rings))
+        for y in range(n):
+            for x in range(n):
+                if m[x, y]:
+                    o[x, y] = (0, 0, 0, 0)
+    if stroke and "big" in name:
+        # 깎지 않은 두 모서리의 징
+        d = ImageDraw.Draw(out)
+        for x, y in ((n - 6, 0), (0, n - 6)):
+            d.rectangle([x, y, x + 5, y + 5], fill=(INK, INK, INK, 255))
+            d.rectangle([x + 1, y + 1, x + 4, y + 4], fill=(MID, MID, MID, 255))
+            d.rectangle([x + 2, y + 2, x + 3, y + 3], fill=(MAX, MAX, MAX, 255))
+    return out.resize((size, size), Image.NEAREST)
 
 
 def draw_heart(size=128):
@@ -92,6 +137,14 @@ def draw_heart(size=128):
         d.ellipse([cx - r, n * 0.36 - r, cx + r, n * 0.36 + r], fill=255)
     d.polygon([(n * 0.06, n * 0.44), (n * 0.94, n * 0.44), (n * 0.5, n * 0.92)], fill=255)
     return shade(mask).resize((size, size), Image.NEAREST)
+
+
+def draw_bar_fill():
+    """HP · 경험치 바 채움 — 8도트 높이의 띠(위 광택, 아래 그늘). 가로로 늘려 쓰므로 세로 줄무늬가 없다."""
+    im = Image.new("RGBA", (8, 8))
+    for y, v in enumerate((225, 255, 255, 220, 220, 220, 165, 130)):
+        ImageDraw.Draw(im).line([(0, y), (7, y)], fill=(v, v, v, 255))
+    return im.resize((32, 32), Image.NEAREST)
 
 
 def ensure_meta(name, template="ui_circle_bg_small_01"):
@@ -112,18 +165,20 @@ def main():
         os.makedirs(PREVIEW, exist_ok=True)
         draw_heart().save(os.path.join(PREVIEW, "ui_heart.png"))
         for name, (size, border, cut, stroke, shape) in SKIN.items():
-            draw(size, cut, stroke, shape).save(os.path.join(PREVIEW, name + ".png"))
+            draw(name, size, cut, stroke, shape).save(os.path.join(PREVIEW, name + ".png"))
         print("UI 스킨 미리보기 %s" % PREVIEW)
         return
     draw_heart().save(os.path.join(DST, "ui_heart.png"))
     ensure_meta("ui_heart")
+    draw_bar_fill().save(os.path.join(DST, "ui_bar_fill.png"))
+    ensure_meta("ui_bar_fill")
     for name, (size, border, cut, stroke, shape) in SKIN.items():
         path = os.path.join(DST, name + ".png")
         if shape == "cut":
             assert cut < border, "%s: 깎는 폭 %d 이 9슬라이스 경계 %d 를 넘는다" % (name, cut, border)
         old = Image.open(path).size if os.path.exists(path) else None
         assert old in (None, (size, size)), "%s: 크기가 바뀐다 %s → %d — .meta 경계를 다시 잡아야 한다" % (name, old, size)
-        draw(size, cut, stroke, shape).save(path)
+        draw(name, size, cut, stroke, shape).save(path)
     print("UI 스킨 %d장" % len(SKIN))
 
 

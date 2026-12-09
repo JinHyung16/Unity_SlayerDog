@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 import os, sys, random
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SPR = os.path.join(ROOT, "Assets", "_Art", "Sprites")
 STAGE = os.path.join(ROOT, "Assets", "_Art", "Stage")
 FONT = os.path.join(ROOT, "Assets", "_Art", "Fonts", "DOSGothic", "DOSGothic.ttf")
@@ -161,7 +161,7 @@ def scene(W_, H_, n, layout, with_logo=True, seed=7):
             layer.append((p, rnd.randrange(-20, w), rnd.randrange(-30, int(h * 0.55))))
     for _ in range(layout.get("mobs", 8)):
         role = rnd.choice(["grunt", "runner", "swarm", "spitter"])
-        mob = dots(os.path.join(SPR, "mob_%s_%s_walk%d.png" % (MAP, role, rnd.randrange(4))))
+        mob = dots(os.path.join(SPR, "mob_%s_%s_walk%d.png" % (MAP, role, rnd.randrange(2))))
         layer.append((mob, rnd.randrange(0, w - 40), rnd.randrange(int(h * 0.25), h - 40)))
     layer.sort(key=lambda t: t[2] + t[0].height)
     for spr, x, y in layer:

@@ -22,6 +22,8 @@ namespace Jinhyeong_GameData.Editor
         private const string FxDir = "Assets/_Art/FX";
 
         private const float HpBarHeight = 2.65f;
+        // 주인공은 모자 · 귀가 높다. 카메라 내림각 때문에 세로 높이는 화면에서 약 0.64 배 — 2.65 면 머리를 가렸다
+        private const float PlayerHpBarHeight = 3.3f;
         // 아트 리부트 무대 바닥 · 소품 (build_stage.py). 톤은 생성기가 이미 굽는다 — 바닥 머티리얼은 원색 그대로
         private const string StageDir = "Assets/_Art/Stage";
         private const string PrefabDir = "Assets/_Art/Prefabs/Gen";
@@ -31,6 +33,9 @@ namespace Jinhyeong_GameData.Editor
         private const string ToneShader = "Jinhyeong/ToneSprite";
         private const string GroundMaterialPath = MaterialDir + "/Ground_Tone.mat";
         private const string DecoMaterialPath = MaterialDir + "/Deco_Tone.mat";
+        // 캐릭터 · 적 Visual — 피격 흰 번쩍임(_Flash)을 받는 스프라이트 머티리얼
+        private const string HitMaterialPath = MaterialDir + "/Char_Hit.mat";
+        private const string HitShader = "Jinhyeong/HitSprite";
         private const float GroundSaturation = 1f;
         private const float GroundBrightness = 1f;
         private const float DecoSaturation = 1f;
@@ -526,6 +531,9 @@ namespace Jinhyeong_GameData.Editor
                 GameObject visual = new GameObject("Visual");
                 visual.transform.SetParent(root.transform, false);
                 SpriteRenderer sr = visual.AddComponent<SpriteRenderer>();
+                Material hitMat = LoadHitMaterial();
+                if (hitMat != null)
+                    sr.sharedMaterial = hitMat;
                 // 플레이어는 이펙트(20 · 21)보다 위 — 최대 밀도에서 이펙트에 묻혔다 (QA3 캡처). 적은 그대로 이펙트 아래
                 sr.sortingOrder = enemyKeys == null ? OrderPlayer : OrderCharacter;
                 visual.AddComponent<SpriteAnimator>();
@@ -595,14 +603,16 @@ namespace Jinhyeong_GameData.Editor
                             Key = k,
                             Frames = LoadNumbered(SpriteDir, "mob_snow_sakura_" + k + "_walk", 4),
                             FramesUp = LoadNumbered(SpriteDir, "mob_snow_sakura_" + k + "_walkup", 4),
-                            FramesSide = LoadNumbered(SpriteDir, "mob_snow_sakura_" + k + "_walkside", 4)
+                            FramesSide = LoadNumbered(SpriteDir, "mob_snow_sakura_" + k + "_walkside", 4),
+                            FramesDeath = LoadNumbered(SpriteDir, "mob_snow_sakura_" + k + "_death", 2)
                         })
                         .Concat(mapKeys.SelectMany(m => enemyKeys.Select(k => new SpriteSetLibrary.Entry
                         {
                             Key = m + ":" + k,
                             Frames = LoadNumbered(SpriteDir, $"mob_{m}_{k}_walk", 4),
                             FramesUp = LoadNumbered(SpriteDir, $"mob_{m}_{k}_walkup", 4),
-                            FramesSide = LoadNumbered(SpriteDir, $"mob_{m}_{k}_walkside", 4)
+                            FramesSide = LoadNumbered(SpriteDir, $"mob_{m}_{k}_walkside", 4),
+                            FramesDeath = LoadNumbered(SpriteDir, $"mob_{m}_{k}_death", 2)
                         })))
                         .Where(e => e.Frames.Length > 0)
                         .ToArray();
@@ -620,15 +630,16 @@ namespace Jinhyeong_GameData.Editor
                         root.AddComponent<Jinhyeong_Character.AutoAim>();
                 }
 
+                float barHeight = enemyKeys == null ? PlayerHpBarHeight : HpBarHeight;
                 Jinhyeong_UI.WorldHpBar[] bars =
                     root.GetComponentsInChildren<Jinhyeong_UI.WorldHpBar>(true);
                 for (int c = 0; c < bars.Length; c++)
                 {
                     RectTransform rt = bars[c].transform as RectTransform;
                     if (rt != null)
-                        rt.anchoredPosition3D = new Vector3(0f, HpBarHeight, 0f);
+                        rt.anchoredPosition3D = new Vector3(0f, barHeight, 0f);
                     else
-                        bars[c].transform.localPosition = new Vector3(0f, HpBarHeight, 0f);
+                        bars[c].transform.localPosition = new Vector3(0f, barHeight, 0f);
 
                     if (bars[c].GetComponent<Jinhyeong_UI.Billboard>() == null)
                         bars[c].gameObject.AddComponent<Jinhyeong_UI.Billboard>();
@@ -642,7 +653,7 @@ namespace Jinhyeong_GameData.Editor
             }
         }
 
-        // RunSelection.Heroes 순서. build_heroes.py 가 dog_<키>_* 를 낸다
+        // RunSelection.Heroes 순서. build_dot_heroes.py 가 dog_<키>_* 를 낸다 (걷기 2프레임)
         private static readonly string[] HeroKeys = { "shiba", "jindo", "akita", "chow", "pug", "shepherd", "poodle", "husky", "beagle", "dachshund" };
 
         private static void BindHeroSkins(GameObject root, CharacterView view)
@@ -663,6 +674,22 @@ namespace Jinhyeong_GameData.Editor
                 WalkSide = LoadNumbered(SpriteDir, $"dog_{k}_walkside", 4)
             }).ToArray();
             SetPrivate(skin, "_sets", sets);
+        }
+
+        private static Material LoadHitMaterial()
+        {
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(HitMaterialPath);
+            if (mat != null)
+                return mat;
+            Shader shader = Shader.Find(HitShader);
+            if (shader == null)
+            {
+                Debug.LogWarning($"[Art2DBuilder] '{HitShader}' 셰이더가 없습니다 — 피격 번쩍임 없이 기본 스프라이트 머티리얼로 둡니다");
+                return null;
+            }
+            mat = new Material(shader);
+            AssetDatabase.CreateAsset(mat, HitMaterialPath);
+            return mat;
         }
 
         private static Material LoadToneMaterial(string path, float saturation, float brightness)
@@ -783,10 +810,10 @@ namespace Jinhyeong_GameData.Editor
                 {
                     SerializedProperty e = p.GetArrayElementAtIndex(i);
                     e.FindPropertyRelative("Key").stringValue = entries[i].Key;
-                    SerializedProperty fr = e.FindPropertyRelative("Frames");
-                    fr.arraySize = entries[i].Frames.Length;
-                    for (int k = 0; k < entries[i].Frames.Length; k++)
-                        fr.GetArrayElementAtIndex(k).objectReferenceValue = entries[i].Frames[k];
+                    WriteSprites(e.FindPropertyRelative("Frames"), entries[i].Frames);
+                    WriteSprites(e.FindPropertyRelative("FramesUp"), entries[i].FramesUp);
+                    WriteSprites(e.FindPropertyRelative("FramesSide"), entries[i].FramesSide);
+                    WriteSprites(e.FindPropertyRelative("FramesDeath"), entries[i].FramesDeath);
                 }
             }
             else if (value is Object o)

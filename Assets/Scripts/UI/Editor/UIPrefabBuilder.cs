@@ -512,7 +512,17 @@ namespace Jinhyeong_UI.Editor
             fr.anchorMax = new Vector2(0.5f, 0.28f);
             fr.pivot = new Vector2(0.5f, 0.5f);
             fr.sizeDelta = new Vector2(300f, 0f);
-            fr.anchoredPosition = Vector2.zero;
+            fr.anchoredPosition = new Vector2(-160f, 0f);
+
+            // 화면 흔들림 세기 (접근성) — 누를 때마다 100 → 50 → 0 %
+            TMP_Text shakeLabel;
+            Button shake = UIBuild.MakeButton(page, "Shake", "화면 흔들림", 20f, UIBuild.ColorCard, out shakeLabel);
+            RectTransform sr = (RectTransform)shake.transform;
+            sr.anchorMin = new Vector2(0.5f, 0.20f);
+            sr.anchorMax = new Vector2(0.5f, 0.28f);
+            sr.pivot = new Vector2(0.5f, 0.5f);
+            sr.sizeDelta = new Vector2(300f, 0f);
+            sr.anchoredPosition = new Vector2(160f, 0f);
 
             TMP_Text note = UIBuild.MakeText(page, "Note", "에디터에서는 해상도 변경이 Game 뷰에 반영되지 않는다", 15f, TextAlignmentOptions.Center);
             LocLabel.Attach(note, "Settings_EditorResNote", "에디터에서는 해상도 변경이 Game 뷰에 반영되지 않는다");
@@ -541,6 +551,8 @@ namespace Jinhyeong_UI.Editor
             Bind(panel, "_langRow", langRow);
             Bind(panel, "_fullscreenButton", fullscreen);
             Bind(panel, "_fullscreenLabel", fsLabel);
+            Bind(panel, "_shakeButton", shake);
+            Bind(panel, "_shakeLabel", shakeLabel);
             Bind(panel, "_wipeButton", wipe);
             Bind(panel, "_wipeLabel", wipeLabel);
 

@@ -26,6 +26,8 @@ namespace Jinhyeong_UI.Lobby
         [SerializeField] private RectTransform _langRow;
         [SerializeField] private Button _fullscreenButton;
         [SerializeField] private TMP_Text _fullscreenLabel;
+        [SerializeField] private Button _shakeButton;
+        [SerializeField] private TMP_Text _shakeLabel;
         [SerializeField] private Button _wipeButton;
         [SerializeField] private TMP_Text _wipeLabel;
 
@@ -93,6 +95,10 @@ namespace Jinhyeong_UI.Lobby
             {
                 _fullscreenButton.onClick.AddListener(OnClickFullscreen);
             }
+            if (_shakeButton != null)
+            {
+                _shakeButton.onClick.AddListener(OnClickShake);
+            }
             if (_wipeButton != null)
             {
                 _wipeButton.onClick.AddListener(OnClickWipe);
@@ -111,6 +117,10 @@ namespace Jinhyeong_UI.Lobby
             if (_fullscreenButton != null)
             {
                 _fullscreenButton.onClick.RemoveAllListeners();
+            }
+            if (_shakeButton != null)
+            {
+                _shakeButton.onClick.RemoveAllListeners();
             }
             if (_wipeButton != null)
             {
@@ -181,6 +191,10 @@ namespace Jinhyeong_UI.Lobby
             {
                 _fullscreenButton.image.color = DisplaySettings.Fullscreen ? UIBuild.ColorCardOn : UIBuild.ColorCard;
             }
+            if (_shakeLabel != null)
+            {
+                _shakeLabel.text = string.Format(Loc.T("Settings_Shake", "화면 흔들림: {0}"), ShakeSettings.LabelOf(ShakeSettings.Index));
+            }
         }
 
         void LabelButtonComponent.IListener.OnClickLabelButton(int index)
@@ -214,6 +228,12 @@ namespace Jinhyeong_UI.Lobby
         private void OnClickFullscreen()
         {
             DisplaySettings.Set(DisplaySettings.PresetIndex, DisplaySettings.Fullscreen == false);
+            Refresh();
+        }
+
+        private void OnClickShake()
+        {
+            ShakeSettings.Cycle();
             Refresh();
         }
 

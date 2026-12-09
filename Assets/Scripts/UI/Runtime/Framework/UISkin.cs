@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Jinhyeong_GameData;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,7 +19,17 @@ namespace Jinhyeong_UI.Framework
         public const string CircleBg = "ui_circle_bg_small_01";
         public const string CircleFrame = "ui_circle_frame_small_01";
 
+        // 노드 테두리와 안쪽 바탕 (흰 계조, 색은 런타임). 바탕 이름은 테두리 + NodeBgSuffix
+        public const string NodeRound = "ui_node_round";
+        public const string NodeSquare = "ui_node_square";
+        public const string NodeKeystone = "ui_node_keystone";
+        public const string NodeBgSuffix = "_bg";
+        public const string TreeBackdrop = "ui_tree_backdrop";
+        public const string NodeCoreIcon = "Icons/node_core";
+        public const string NodeGateIcon = "Icons/node_gate";
+
         public const string BarBg = "ui_slider_bg_small_01";
+        public const string BarFill = "ui_bar_fill";
         public const string Heart = "ui_heart";
 
         public static Sprite SkillIcon(int skillId)
@@ -26,7 +37,12 @@ namespace Jinhyeong_UI.Framework
             return Get("Icons/" + skillId);
         }
 
-        private static readonly Dictionary<string, Sprite> _cache = new Dictionary<string, Sprite>(12);
+        public static Sprite TraitIcon(EPartTrait trait)
+        {
+            return trait == EPartTrait.None ? null : Get("Icons/trait_" + trait.ToString().ToLowerInvariant());
+        }
+
+        private static readonly Dictionary<string, Sprite> _cache = new Dictionary<string, Sprite>(64);
 
         public static Sprite Get(string spriteName)
         {

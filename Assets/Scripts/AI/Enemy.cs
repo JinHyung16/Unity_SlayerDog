@@ -315,14 +315,21 @@ namespace Jinhyeong_AI
         private void HandleDied(Damageable d, SkillObject src)
         {
             Vector3 at = transform.position + Vector3.up * 0.6f;
+            // 시체는 따로 남긴다 — 적은 바로 풀로 돌아가 판정 · 경험치는 그대로
+            if (_spriteSets != null && _art != null)
+                Jinhyeong_View.DeathFx.Spawn(_art.GetComponent<SpriteRenderer>(), _spriteSets.DeathFrames, transform.localScale * _artScale);
             if (IsBoss)
             {
                 HitEffect.SpawnKey(CommonConfig.Skill.HitBurstKey, at, BossPuffColor, 0.6f, 5f);
                 Jinhyeong_Character.CameraFollow.Shake(0.7f);
+                Jinhyeong_Character.CameraFollow.HitStop(CommonConfig.Combat.HitStopBossDeath);
             }
             else
             {
                 HitEffect.SpawnBurst(at, DeathPuffColor);
+                // 엘리트는 한 번에 여럿 나온다 (eliterush) — 히트스톱 없이 흔들림만
+                if (IsElite)
+                    Jinhyeong_Character.CameraFollow.Shake(CommonConfig.Combat.EliteDeathShake);
             }
             if (OnDespawnRequested != null)
             {

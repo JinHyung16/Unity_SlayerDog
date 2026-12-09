@@ -25,13 +25,14 @@ except ImportError:
     print("[ERROR] Pillow 가 필요하다: pip install pillow")
     raise SystemExit(1)
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GAMEDATA = os.path.join(ROOT, "Assets", "Resources", "GameData")
 FXDIR = os.path.join(ROOT, "Assets", "_Art", "FX")
 OUTDIR = os.path.join(ROOT, "Assets", "Resources", "UI", "Icons")
 
 # 아트키(SkillVisual 이 쓰는 이름) -> FX 폴더 · 종류. build_vfx.py 가 쓰는 표(_fx_table.tsv) 한 곳에서 읽는다
 FX_TABLE = os.path.join(ROOT, "_DataExporter", "_fx_table.tsv")
+from build_dot_ui import ICONS as DOT_ICONS
 
 
 def load_fx_table():
@@ -156,50 +157,6 @@ def trim_and_pad(im, size=64, margin=4):
     return out
 
 
-# 레벨업 능력 카드 아이콘 (SurvivorHud.FillCard: Icons/stat_<이름>). 흰 실루엣 — 색은 카드 강조색으로 틴트
-def stat_icons():
-    from PIL import ImageDraw
-    shapes = {}
-
-    def canvas():
-        im = Image.new("RGBA", (64, 64), (255, 255, 255, 0))
-        return im, ImageDraw.Draw(im)
-
-    # 날 벼리기 (공격력): 비스듬한 칼
-    im, d = canvas()
-    d.polygon([(44, 8), (56, 8), (56, 20), (26, 50), (14, 38)], fill=(255, 255, 255, 255))
-    d.rectangle([10, 40, 14, 56], fill=(255, 255, 255, 255))
-    d.polygon([(6, 36), (12, 30), (34, 52), (28, 58)], fill=(255, 255, 255, 255))
-    d.rectangle([4, 52, 12, 60], fill=(255, 255, 255, 255))
-    shapes["damage"] = im
-    # 강철 갑옷 (최대 체력): 방패
-    im, d = canvas()
-    d.polygon([(32, 6), (56, 14), (54, 36), (32, 58), (10, 36), (8, 14)], fill=(255, 255, 255, 255))
-    d.polygon([(32, 16), (44, 20), (43, 34), (32, 46), (21, 34), (20, 20)], fill=(255, 255, 255, 0))
-    d.rectangle([30, 18, 34, 44], fill=(255, 255, 255, 255))
-    d.rectangle([22, 26, 42, 30], fill=(255, 255, 255, 255))
-    shapes["maxhp"] = im
-    # 바람 발걸음 (이동속도): 날개 달린 신발
-    im, d = canvas()
-    d.polygon([(20, 18), (34, 18), (34, 38), (54, 42), (56, 52), (14, 52), (14, 40), (20, 36)], fill=(255, 255, 255, 255))
-    for i, y in enumerate((14, 22, 30)):
-        d.polygon([(34, y + 4), (52 - i * 4, y - 2), (48 - i * 4, y + 6)], fill=(255, 255, 255, 255))
-    d.rectangle([6, 56, 58, 59], fill=(255, 255, 255, 255))
-    shapes["movespeed"] = im
-    # 전장의 함성 (처치 시 체력): 발바닥 + 십자
-    im, d = canvas()
-    d.ellipse([14, 30, 42, 56], fill=(255, 255, 255, 255))
-    for x, y in ((10, 20), (20, 12), (32, 12), (42, 20)):
-        d.ellipse([x - 5, y - 6, x + 5, y + 6], fill=(255, 255, 255, 255))
-    d.rectangle([48, 30, 52, 50], fill=(255, 255, 255, 255))
-    d.rectangle([40, 38, 60, 42], fill=(255, 255, 255, 255))
-    shapes["healonkill"] = im
-
-    for name, im in shapes.items():
-        trim_and_pad(im).save(os.path.join(OUTDIR, "stat_%s.png" % name))
-    return len(shapes)
-
-
 def main():
     skills = load_json("Skill.json")
     visuals = {v["path"]: v for v in load_json("SkillVisual.json")}
@@ -209,6 +166,8 @@ def main():
     missing = []
 
     for s in skills:
+        if str(s["id"]) in DOT_ICONS:     # 주인공 스킬은 build_dot_ui.py 의 그림
+            continue
         vis = visuals.get(s.get("visualPath", ""))
         if vis is None:
             missing.append((s["id"], "비주얼 없음"))
@@ -234,7 +193,6 @@ def main():
         icon.save(os.path.join(OUTDIR, f"{s['id']}.png"))
         made += 1
 
-    made += stat_icons()
     print(f"[OK] 스킬 아이콘 {made}개 -> {OUTDIR}")
     for mid, why in missing:
         print(f"[WARN] {mid}: {why}")

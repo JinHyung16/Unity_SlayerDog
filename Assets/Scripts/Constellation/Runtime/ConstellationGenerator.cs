@@ -64,8 +64,8 @@ namespace Jinhyeong_Constellation
 
         private static void BuildRegion(ConstellationGraph graph, ConstellationRegionData region, int coreId)
         {
-            List<Cluster> clusters = PlaceClusters(region);
             List<PartData> skills = FamilySkills(region.Family);
+            List<Cluster> clusters = PlaceClusters(region, skills.Count);
 
             for (int i = 0; i < clusters.Count; i++)
             {
@@ -77,21 +77,23 @@ namespace Jinhyeong_Constellation
             BuildKeystone(graph, region, clusters);
         }
 
-        private static List<Cluster> PlaceClusters(ConstellationRegionData region)
+        private static List<Cluster> PlaceClusters(ConstellationRegionData region, int skillCount)
         {
             float[] radius = CommonConfig.Constellation.RingRadius;
             int ringCount = radius.Length;
-            int n = Mathf.Max(1, region.ClusterCount);
+            int n = Mathf.Max(1, Mathf.Max(region.ClusterCount, skillCount));      // 스킬이 군집보다 많으면 군집을 늘린다
 
+            // 고리마다 군집 수를 정해 부채꼴로 퍼뜨린다 (안쪽 고리부터 순서대로, 같은 고리는 각도 오름차순)
+            int[] perRing = RingCounts(n, ringCount);
             List<Cluster> list = new List<Cluster>(n);
-            int[] perRing = new int[ringCount];
-            for (int i = 0; i < n; i++)
+            for (int ring = 0; ring < ringCount; ring++)
             {
-                int ring = Mathf.Clamp(i * ringCount / n, 0, ringCount - 1);
-                Cluster c = new Cluster();
-                c.Ring = ring;
-                list.Add(c);
-                perRing[ring]++;
+                for (int k = 0; k < perRing[ring]; k++)
+                {
+                    Cluster c = new Cluster();
+                    c.Ring = ring;
+                    list.Add(c);
+                }
             }
 
             int[] seen = new int[ringCount];
@@ -102,7 +104,7 @@ namespace Jinhyeong_Constellation
                 int idx = seen[c.Ring]++;
 
                 float width = region.Span * (0.60f + 0.09f * c.Ring);
-                float f = count == 1 ? 0.5f : idx / (float)(count - 1);
+                float f = (idx + 0.5f) / count;
                 float deg = region.CenterAngle + (f - 0.5f) * width;
                 float rad = deg * Mathf.Deg2Rad;
 
@@ -113,12 +115,28 @@ namespace Jinhyeong_Constellation
             return list;
         }
 
+        // 고리마다 하나씩 먼저 깔고, 남는 군집은 가운데 고리부터 늘려 줄기가 갈라지게 한다
+        private static int[] RingCounts(int n, int ringCount)
+        {
+            int[] counts = new int[ringCount];
+            int placed = Mathf.Min(n, ringCount);
+            for (int i = 0; i < placed; i++)
+            {
+                counts[i] = 1;
+            }
+
+            int[] order = { 1, 2, 0, 3, 4 };
+            for (int extra = n - placed, k = 0; extra > 0; extra--, k++)
+            {
+                counts[order[k % order.Length] % ringCount]++;
+            }
+            return counts;
+        }
+
         private static void BuildCluster(ConstellationGraph graph, ConstellationRegionData region,
                                          Cluster cluster, int clusterIndex, PartData skill)
         {
-            int leaf = cluster.Ring < 2
-                ? CommonConfig.Constellation.InnerLeafCount
-                : CommonConfig.Constellation.OuterLeafCount;
+            int leaf = CommonConfig.Constellation.LeafCount;
 
             float cx = cluster.X;
             float cy = cluster.Y;
@@ -132,7 +150,8 @@ namespace Jinhyeong_Constellation
             graph.Add(center);
             cluster.CenterId = center.Id;
 
-            int pattern = cluster.Ring == 0 ? 0 : (clusterIndex + cluster.Ring * 2) % 5;
+            // 모든 군집이 같은 모양: 마름모 고리 + 안쪽에서 바깥으로 지나는 줄기
+            const int pattern = 0;
 
             float orb = CommonConfig.Constellation.OrbitRadius;
             List<int> leafIds = new List<int>(leaf);
@@ -170,7 +189,7 @@ namespace Jinhyeong_Constellation
             {
                 case 0:
                 {
-                    float a = Mathf.PI * 2f * i / count;
+                    float a = Mathf.PI + Mathf.PI * 2f * i / count;      // 0번 잎이 코어 쪽을 본다
                     return new Vector2(Mathf.Cos(a) * orb, Mathf.Sin(a) * orb);
                 }
 
@@ -225,6 +244,7 @@ namespace Jinhyeong_Constellation
                         graph.Link(leafIds[i], leafIds[(i + 1) % leafIds.Count]);
                     }
                     graph.Link(centerId, leafIds[0]);
+                    graph.Link(centerId, leafIds[leafIds.Count / 2]);
                     break;
 
                 case 2:
@@ -324,19 +344,12 @@ namespace Jinhyeong_Constellation
                 }
             }
 
-            for (int i = 0; i < clusters.Count; i++)
+            // 같은 고리에서 이웃한 군집끼리는 항상 궤도 호로 잇는다
+            for (int i = 0; i + 1 < clusters.Count; i++)
             {
-                for (int k = i + 1; k < clusters.Count; k++)
+                if (clusters[i].Ring == clusters[i + 1].Ring)
                 {
-                    if (clusters[i].Ring != clusters[k].Ring)
-                    {
-                        continue;
-                    }
-                    if (_rng.Chance(CommonConfig.Constellation.NeighborLinkChance) == false)
-                    {
-                        continue;
-                    }
-                    Road(graph, region, clusters[i].PortVMaxId, clusters[k].PortVMinId, clusters[i].Ring, false);
+                    Road(graph, region, clusters[i].PortVMaxId, clusters[i + 1].PortVMinId, clusters[i].Ring, false);
                 }
             }
         }

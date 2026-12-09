@@ -36,6 +36,7 @@ namespace Jinhyeong_UI
 
             Jinhyeong_Common.DisplaySettings.LoadAndApply();
             Jinhyeong_Common.VolumeSettings.LoadAndApply();
+            Jinhyeong_Common.ShakeSettings.Load();
             Jinhyeong_Common.SteamService.Init();
 
             Jinhyeong_Input.InputSettings.Load();

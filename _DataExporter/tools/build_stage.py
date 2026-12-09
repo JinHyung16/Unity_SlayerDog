@@ -18,7 +18,7 @@ import os, sys, json, random, math
 from pixkit import *
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DST = os.path.join(ROOT, r"Assets\_Art\Stage")
 PREVIEW_DIR = os.path.join(ROOT, "_DataExporter", "preview", "maps")
 UP = 4

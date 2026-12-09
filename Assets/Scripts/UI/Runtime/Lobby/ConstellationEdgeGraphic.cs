@@ -46,31 +46,69 @@ namespace Jinhyeong_UI.Lobby
                 return;
             }
 
-            for (int i = 0; i < _graph.EdgeCount; i++)
+            AddOrbits(vh);
+
+            // 그림자를 전부 깐 뒤 선을 올린다 — 겹치는 자리에서 그림자가 남의 선을 덮지 않게
+            for (int pass = 0; pass < 2; pass++)
             {
-                ConstellationNode a = _graph.Get(_graph.EdgeA[i]);
-                ConstellationNode b = _graph.Get(_graph.EdgeB[i]);
-                if (a == null || b == null)
+                for (int i = 0; i < _graph.EdgeCount; i++)
                 {
-                    continue;
+                    ConstellationNode a = _graph.Get(_graph.EdgeA[i]);
+                    ConstellationNode b = _graph.Get(_graph.EdgeB[i]);
+                    if (a == null || b == null)
+                    {
+                        continue;
+                    }
+                    Resolve(a, b, out Color color, out float width);
+                    if (pass == 0)
+                    {
+                        if (width > ConstellationPalette.EdgeWidthIdle)
+                        {
+                            AddLine(vh, a.X, a.Y, b.X, b.Y, ConstellationPalette.EdgeShadow, width + ConstellationPalette.EdgeShadowExtra);
+                        }
+                        continue;
+                    }
+                    AddLine(vh, a.X, a.Y, b.X, b.Y, color, width);
+                    if (width > ConstellationPalette.EdgeWidthIdle)
+                    {
+                        // 열린 길과 미리보기는 가운데 흰 심지로 빛나게
+                        AddLine(vh, a.X, a.Y, b.X, b.Y, ConstellationPalette.EdgeCore, width * 0.3f);
+                    }
                 }
-                AddLine(vh, a, b);
             }
         }
 
-        private void AddLine(VertexHelper vh, ConstellationNode a, ConstellationNode b)
+        // 고리 반경마다 타원(세로를 AspectY 로 눌렀다) 안내선
+        private static void AddOrbits(VertexHelper vh)
         {
-            float dx = b.X - a.X;
-            float dy = b.Y - a.Y;
+            const int Steps = 96;
+            float[] ring = Jinhyeong_Common.CommonConfig.Constellation.RingRadius;
+            float k = Jinhyeong_Common.CommonConfig.Constellation.AspectY;
+            for (int r = 0; r < ring.Length; r++)
+            {
+                float px = ring[r];
+                float py = 0f;
+                for (int i = 1; i <= Steps; i++)
+                {
+                    float t = Mathf.PI * 2f * i / Steps;
+                    float x = Mathf.Cos(t) * ring[r];
+                    float y = Mathf.Sin(t) * ring[r] * k;
+                    AddLine(vh, px, py, x, y, ConstellationPalette.OrbitColor, ConstellationPalette.OrbitWidth);
+                    px = x;
+                    py = y;
+                }
+            }
+        }
+
+        private static void AddLine(VertexHelper vh, float ax, float ay, float bx, float by, Color color, float width)
+        {
+            float dx = bx - ax;
+            float dy = by - ay;
             float len = Mathf.Sqrt(dx * dx + dy * dy);
             if (len < 0.001f)
             {
                 return;
             }
-
-            Color color;
-            float width;
-            Resolve(a, b, out color, out width);
 
             float nx = -dy / len * width * 0.5f;
             float ny = dx / len * width * 0.5f;
@@ -80,13 +118,13 @@ namespace Jinhyeong_UI.Lobby
 
             int start = vh.currentVertCount;
 
-            v.position = new Vector3(a.X + nx, a.Y + ny, 0f);
+            v.position = new Vector3(ax + nx, ay + ny, 0f);
             vh.AddVert(v);
-            v.position = new Vector3(b.X + nx, b.Y + ny, 0f);
+            v.position = new Vector3(bx + nx, by + ny, 0f);
             vh.AddVert(v);
-            v.position = new Vector3(b.X - nx, b.Y - ny, 0f);
+            v.position = new Vector3(bx - nx, by - ny, 0f);
             vh.AddVert(v);
-            v.position = new Vector3(a.X - nx, a.Y - ny, 0f);
+            v.position = new Vector3(ax - nx, ay - ny, 0f);
             vh.AddVert(v);
 
             vh.AddTriangle(start, start + 1, start + 2);

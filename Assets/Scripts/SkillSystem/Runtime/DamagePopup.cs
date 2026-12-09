@@ -15,6 +15,7 @@ namespace Jinhyeong_SkillSystem
         private Vector3 _start;
         private Color _baseColor;
         private Vector3 _baseScale = Vector3.zero;
+        private Vector3 _restScale;
         private bool _counted;
 
         // 후반 광역 판에서 숫자가 화면을 덮었다 — 1 미만(표시 0)은 안 띄우고, 적 피해 숫자는 프레임당 · 동시 상한을 둔다
@@ -22,11 +23,12 @@ namespace Jinhyeong_SkillSystem
         private const int MaxPerFrame = 4;
         private const int MaxAlive = 28;
         private const float EnemyHitScale = 0.72f;
+        private static readonly Color CritColor = new Color(1f, 0.55f, 0.15f);
         private static int _frame = -1;
         private static int _thisFrame;
         private static int _alive;
 
-        public static void Spawn(Vector3 worldPos, float amount, bool isPlayerHit)
+        public static void Spawn(Vector3 worldPos, float amount, bool isPlayerHit, bool crit)
         {
             if (PoolManager.Instance == null || amount < 1f)
                 return;
@@ -52,10 +54,10 @@ namespace Jinhyeong_SkillSystem
 
             Vector3 jitter = new Vector3(Random.Range(-0.3f, 0.3f), 0f, Random.Range(-0.2f, 0.2f));
             go.transform.position = worldPos + jitter;
-            popup.Init(amount, isPlayerHit);
+            popup.Init(amount, isPlayerHit, crit);
         }
 
-        private void Init(float amount, bool isPlayerHit)
+        private void Init(float amount, bool isPlayerHit, bool crit)
         {
             if (_text == null)
                 _text = GetComponent<TextMeshPro>();
@@ -64,13 +66,16 @@ namespace Jinhyeong_SkillSystem
             _start = transform.position;
             if (_baseScale == Vector3.zero)
                 _baseScale = transform.localScale;
-            transform.localScale = isPlayerHit ? _baseScale : _baseScale * EnemyHitScale;
+            _restScale = isPlayerHit ? _baseScale : _baseScale * EnemyHitScale;
+            if (crit)
+                _restScale *= CommonConfig.Combat.CritTextScale;
+            transform.localScale = _restScale * CommonConfig.Combat.DamageTextPopScale;
             if (_counted == false)
             {
                 _counted = true;
                 _alive++;
             }
-            _baseColor = isPlayerHit ? new Color(1f, 0.35f, 0.35f) : new Color(1f, 0.92f, 0.4f);
+            _baseColor = isPlayerHit ? new Color(1f, 0.35f, 0.35f) : crit ? CritColor : new Color(1f, 0.92f, 0.4f);
 
             if (_text != null)
             {
@@ -105,6 +110,9 @@ namespace Jinhyeong_SkillSystem
 
             float rise = CommonConfig.Combat.DamageTextRise * (1f - (1f - t) * (1f - t));
             transform.position = _start + Vector3.up * rise;
+
+            float pop = Mathf.Clamp01(_age / CommonConfig.Combat.DamageTextPopTime);
+            transform.localScale = Vector3.LerpUnclamped(_restScale * CommonConfig.Combat.DamageTextPopScale, _restScale, Ease.OutBack(pop));
 
             if (_text != null)
             {

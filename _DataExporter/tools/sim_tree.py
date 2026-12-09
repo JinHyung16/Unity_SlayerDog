@@ -9,7 +9,7 @@
 import json, os, sys, heapq
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 G = json.load(open(os.path.join(ROOT, r"Assets\Resources\GameData\ConstellationGraph.json"), encoding="utf-8"))
 CHAPTER_RUNS = [2, 5, 9, 14, 20, 27, 35, 44, 54, 65]
 DNA_PER_RUN, FIRST_CLEAR = 31, 30

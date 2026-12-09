@@ -27,15 +27,13 @@ namespace Jinhyeong_SkillSystem
 
         public event Action<Damageable, SkillObject> OnDied;
         public event Action<Damageable> OnHealthChanged;
+        // 실제로 피가 깎인 피격 한 번 (양, 치명타). 번쩍임 · 찌그러짐은 CharacterView 가 받는다
+        public event Action<Damageable, float, bool> OnDamaged;
 
         private static readonly List<Damageable> _all = new List<Damageable>(64);
         public static IReadOnlyList<Damageable> All { get { return _all; } }
 
         public bool IsAlive { get { return Hp > 0f; } }
-
-        private const float FlashDuration = 0.09f;
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
 
         private StatusList _status;
 
@@ -49,32 +47,11 @@ namespace Jinhyeong_SkillSystem
             }
         }
 
-        private readonly List<Renderer> _bodyRenderers = new List<Renderer>(4);
-        private MaterialPropertyBlock _flashMpb;
-        private bool _renderersCached;
-        private float _flashUntil;
-        private bool _flashing;
-
         protected override void OnEnabled()
         {
             if (_all.Contains(this) == false)
             {
                 _all.Add(this);
-            }
-            CacheRenderers();
-        }
-
-        private void CacheRenderers()
-        {
-            if (_renderersCached)
-                return;
-            _renderersCached = true;
-            Renderer[] found = GetComponentsInChildren<Renderer>(true);
-            for (int i = 0; i < found.Length; i++)
-            {
-                Renderer r = found[i];
-                if (r is MeshRenderer || r is SkinnedMeshRenderer)
-                    _bodyRenderers.Add(r);
             }
         }
 
@@ -82,35 +59,6 @@ namespace Jinhyeong_SkillSystem
         {
             if (_status != null)
                 _status.Tick();
-
-            if (_flashing == false)
-                return;
-            if (Time.time < _flashUntil)
-                return;
-
-            _flashing = false;
-            for (int i = 0; i < _bodyRenderers.Count; i++)
-            {
-                if (_bodyRenderers[i] != null)
-                    _bodyRenderers[i].SetPropertyBlock(null);
-            }
-        }
-
-        private void StartHitFlash()
-        {
-            if (_bodyRenderers.Count == 0)
-                return;
-            if (_flashMpb == null)
-                _flashMpb = new MaterialPropertyBlock();
-            _flashMpb.SetColor(BaseColorId, Color.white);
-            _flashMpb.SetColor(ColorId, Color.white);
-            for (int i = 0; i < _bodyRenderers.Count; i++)
-            {
-                if (_bodyRenderers[i] != null)
-                    _bodyRenderers[i].SetPropertyBlock(_flashMpb);
-            }
-            _flashing = true;
-            _flashUntil = Time.time + FlashDuration;
         }
 
         protected override void OnDisabled()
@@ -119,16 +67,6 @@ namespace Jinhyeong_SkillSystem
                 _status.Clear();
 
             _all.Remove(this);
-
-            if (_flashing)
-            {
-                _flashing = false;
-                for (int i = 0; i < _bodyRenderers.Count; i++)
-                {
-                    if (_bodyRenderers[i] != null)
-                        _bodyRenderers[i].SetPropertyBlock(null);
-                }
-            }
         }
 
         public static List<Damageable> GetAllOfTeam(ESkillTeam team, List<Damageable> buffer = null)
@@ -204,6 +142,11 @@ namespace Jinhyeong_SkillSystem
 
         public bool TakeDamage(float damage, SkillObject source)
         {
+            return TakeDamage(damage, source, false);
+        }
+
+        public bool TakeDamage(float damage, SkillObject source, bool crit)
+        {
             if (damage > 0f && source != null && source.Team == Team)
             {
                 FriendlyFireHits++;
@@ -244,10 +187,12 @@ namespace Jinhyeong_SkillSystem
                 {
                     HitEffect.Spawn(transform.position + Vector3.up * 1f, HurtSparkColor);
                     Jinhyeong_Character.CameraFollow.Shake(Mathf.Clamp(0.18f + incoming / Mathf.Max(1f, MaxHp) * 2f, 0.18f, 0.5f));
+                    Jinhyeong_Character.CameraFollow.HitStop(CommonConfig.Combat.HitStopHurt);
                 }
-                StartHitFlash();
-                DamagePopup.Spawn(transform.position + Vector3.up * 1.6f, incoming, Team == ESkillTeam.Friend);
+                DamagePopup.Spawn(transform.position + Vector3.up * 1.6f, incoming, Team == ESkillTeam.Friend, crit);
                 ApplyKnockback(source);
+                if (OnDamaged != null)
+                    OnDamaged.Invoke(this, incoming, crit);
             }
 
             if (OnHealthChanged != null)

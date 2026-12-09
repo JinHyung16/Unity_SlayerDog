@@ -148,6 +148,10 @@
   "Korean": "사료 +{0}  ·  슈퍼 DNA +{1}"
  },
  {
+  "Key": "Hud_ResultRound",
+  "Korean": "도달 라운드  {0} / {1}"
+ },
+ {
   "Key": "Hud_ResultStats",
   "Korean": "생존 시간  {0:00}:{1:00}\n처치  {2}\n레벨  {3}"
  },
@@ -282,6 +286,10 @@
  {
   "Key": "Settings_Resolution",
   "Korean": "해상도"
+ },
+ {
+  "Key": "Settings_Shake",
+  "Korean": "화면 흔들림: {0}"
  },
  {
   "Key": "Settings_Title",

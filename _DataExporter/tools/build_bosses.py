@@ -13,7 +13,7 @@ import os, sys, math
 from pixkit import *
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DST = os.path.join(ROOT, "Assets", "_Art", "Sprites")
 PREVIEW_DIR = os.path.join(ROOT, "_DataExporter", "preview", "bosses")
 UP = 4
@@ -246,7 +246,8 @@ def draw(c, view, ph, b):
 
 
 def main():
-    preview_only = "--preview" in sys.argv
+    # 게임 그림은 build_dot_monsters.py 가 만든다 — 여기서 Assets 를 덮어쓰지 않는다
+    preview_only = True
     os.makedirs(PREVIEW_DIR, exist_ok=True)
     n = 0
     cells = []

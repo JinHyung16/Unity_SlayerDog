@@ -22,8 +22,8 @@
             "id": 2,
             "type": "Skill",
             "family": "Melee",
-            "x": 119.947,
-            "y": 211.254,
+            "x": 0,
+            "y": 230.88,
             "ring": 0,
             "cost": 6,
             "maxLevel": 1,
@@ -37,8 +37,8 @@
             "id": 3,
             "type": "Small",
             "family": "Melee",
-            "x": 154.154,
-            "y": 271.089,
+            "x": 0,
+            "y": 167.24,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -52,8 +52,8 @@
             "id": 4,
             "type": "Small",
             "family": "Melee",
-            "x": 35.781,
-            "y": 204.67,
+            "x": 86,
+            "y": 230.88,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -67,8 +67,8 @@
             "id": 5,
             "type": "Small",
             "family": "Melee",
-            "x": 157.792,
-            "y": 150.772,
+            "x": 0,
+            "y": 294.52,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -80,12 +80,27 @@
         },
         {
             "id": 6,
+            "type": "Small",
+            "family": "Melee",
+            "x": -86,
+            "y": 230.88,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.02,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 7,
             "type": "Skill",
             "family": "Melee",
-            "x": -125.355,
-            "y": 214.532,
-            "ring": 0,
-            "cost": 6,
+            "x": 117.947,
+            "y": 374.771,
+            "ring": 1,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -94,58 +109,73 @@
             "needClear": 0
         },
         {
-            "id": 7,
-            "type": "Small",
-            "family": "Melee",
-            "x": -154.154,
-            "y": 271.089,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
             "id": 8,
             "type": "Small",
             "family": "Melee",
-            "x": -172.779,
-            "y": 162.097,
-            "ring": 0,
-            "cost": 1,
+            "x": 98.44,
+            "y": 312.789,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.02,
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 9,
-            "type": "Level",
+            "type": "Small",
             "family": "Melee",
-            "x": -35.781,
-            "y": 204.67,
-            "ring": 0,
+            "x": 201.706,
+            "y": 360.336,
+            "ring": 1,
             "cost": 2,
-            "maxLevel": 4,
+            "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.024,
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 10,
+            "type": "Small",
+            "family": "Melee",
+            "x": 137.454,
+            "y": 436.752,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.023,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 11,
+            "type": "Small",
+            "family": "Melee",
+            "x": 34.189,
+            "y": 389.206,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.023,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 12,
             "type": "Skill",
             "family": "Melee",
-            "x": 0,
-            "y": 384.4,
+            "x": -117.947,
+            "y": 374.771,
             "ring": 1,
-            "cost": 8,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -154,76 +184,46 @@
             "needClear": 0
         },
         {
-            "id": 11,
-            "type": "Small",
-            "family": "Melee",
-            "x": 0,
-            "y": 447.826,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.023,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 12,
-            "type": "Small",
-            "family": "Melee",
-            "x": -85.8,
-            "y": 384.4,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.023,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
             "id": 13,
-            "type": "Level",
+            "type": "Small",
             "family": "Melee",
-            "x": 0,
-            "y": 320.974,
+            "x": -98.44,
+            "y": 312.789,
             "ring": 1,
-            "cost": 3,
-            "maxLevel": 4,
+            "cost": 2,
+            "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.028,
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 14,
-            "type": "Skill",
+            "type": "Small",
             "family": "Melee",
-            "x": 360.031,
-            "y": 467.742,
-            "ring": 2,
-            "cost": 12,
+            "x": -34.189,
+            "y": 389.206,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
+            "trait": "Damage",
+            "value": 0.023,
             "familyScoped": false,
-            "skillId": 2011,
+            "skillId": 0,
             "needClear": 0
         },
         {
             "id": 15,
-            "type": "Small",
+            "type": "Level",
             "family": "Melee",
-            "x": 434.478,
-            "y": 487.511,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
+            "x": -137.454,
+            "y": 436.752,
+            "ring": 1,
+            "cost": 3,
+            "maxLevel": 4,
             "trait": "Damage",
-            "value": 0.026,
+            "value": 0.028,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -232,13 +232,13 @@
             "id": 16,
             "type": "Small",
             "family": "Melee",
-            "x": 344.99,
-            "y": 525.151,
-            "ring": 2,
+            "x": -201.706,
+            "y": 360.336,
+            "ring": 1,
             "cost": 2,
             "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
+            "trait": "MaxHp",
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -247,40 +247,25 @@
             "id": 17,
             "type": "Skill",
             "family": "Melee",
-            "x": -360.031,
-            "y": 467.742,
+            "x": 186.21,
+            "y": 520.799,
             "ring": 2,
-            "cost": 12,
+            "cost": 17,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
             "familyScoped": false,
-            "skillId": 2102,
+            "skillId": 2011,
             "needClear": 0
         },
         {
             "id": 18,
             "type": "Small",
             "family": "Melee",
-            "x": -288.647,
-            "y": 502.93,
+            "x": 269.349,
+            "y": 504.521,
             "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 19,
-            "type": "Small",
-            "family": "Melee",
-            "x": -361.517,
-            "y": 531.159,
-            "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Damage",
             "value": 0.026,
@@ -289,13 +274,13 @@
             "needClear": 0
         },
         {
-            "id": 20,
+            "id": 19,
             "type": "Level",
             "family": "Melee",
-            "x": -433.022,
-            "y": 501.082,
+            "x": 208.208,
+            "y": 582.322,
             "ring": 2,
-            "cost": 4,
+            "cost": 6,
             "maxLevel": 4,
             "trait": "Damage",
             "value": 0.031,
@@ -304,13 +289,13 @@
             "needClear": 0
         },
         {
-            "id": 21,
+            "id": 20,
             "type": "Small",
             "family": "Melee",
-            "x": -437.419,
-            "y": 440.352,
+            "x": 103.071,
+            "y": 537.077,
             "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "MaxHp",
             "value": 0.026,
@@ -319,17 +304,32 @@
             "needClear": 0
         },
         {
-            "id": 22,
-            "type": "Notable",
+            "id": 21,
+            "type": "Skill",
             "family": "Melee",
-            "x": 0,
-            "y": 691.92,
-            "ring": 3,
-            "cost": 14,
+            "x": -186.21,
+            "y": 520.799,
+            "ring": 2,
+            "cost": 17,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2102,
+            "needClear": 0
+        },
+        {
+            "id": 22,
+            "type": "Small",
+            "family": "Melee",
+            "x": -103.071,
+            "y": 537.077,
+            "ring": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.116,
-            "familyScoped": true,
+            "value": 0.026,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
@@ -337,13 +337,13 @@
             "id": 23,
             "type": "Small",
             "family": "Melee",
-            "x": 0,
-            "y": 755.346,
-            "ring": 3,
+            "x": -208.208,
+            "y": 582.322,
+            "ring": 2,
             "cost": 3,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.029,
+            "value": 0.026,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -352,40 +352,40 @@
             "id": 24,
             "type": "Small",
             "family": "Melee",
-            "x": -85.8,
-            "y": 691.92,
-            "ring": 3,
+            "x": -269.349,
+            "y": 504.521,
+            "ring": 2,
             "cost": 3,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.029,
+            "value": 0.026,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 25,
-            "type": "Level",
+            "type": "Skill",
             "family": "Melee",
             "x": 0,
-            "y": 628.494,
+            "y": 692.64,
             "ring": 3,
-            "cost": 5,
-            "maxLevel": 4,
-            "trait": "MaxHp",
-            "value": 0.035,
+            "cost": 29,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2201,
             "needClear": 0
         },
         {
             "id": 26,
             "type": "Small",
             "family": "Melee",
-            "x": 85.8,
-            "y": 691.92,
+            "x": 0,
+            "y": 629,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Damage",
             "value": 0.029,
@@ -395,30 +395,30 @@
         },
         {
             "id": 27,
-            "type": "Notable",
+            "type": "Small",
             "family": "Melee",
-            "x": 0,
-            "y": 845.68,
-            "ring": 4,
-            "cost": 19,
+            "x": 86,
+            "y": 692.64,
+            "ring": 3,
+            "cost": 5,
             "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.128,
-            "familyScoped": true,
+            "trait": "MaxHp",
+            "value": 0.029,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 28,
-            "type": "Small",
+            "type": "Level",
             "family": "Melee",
             "x": 0,
-            "y": 909.106,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.032,
+            "y": 756.28,
+            "ring": 3,
+            "cost": 10,
+            "maxLevel": 4,
+            "trait": "Damage",
+            "value": 0.035,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -427,115 +427,10 @@
             "id": 29,
             "type": "Small",
             "family": "Melee",
-            "x": -85.8,
-            "y": 845.68,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.032,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 30,
-            "type": "Small",
-            "family": "Melee",
-            "x": 85.8,
-            "y": 845.68,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.032,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 31,
-            "type": "Small",
-            "family": "Melee",
-            "x": 17.891,
-            "y": 102.334,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 32,
-            "type": "Small",
-            "family": "Melee",
-            "x": -86.39,
-            "y": 81.049,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 33,
-            "type": "Small",
-            "family": "Melee",
-            "x": 108.619,
-            "y": 457.748,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 34,
-            "type": "Level",
-            "family": "Melee",
-            "x": 217.239,
-            "y": 467.668,
-            "ring": 2,
-            "cost": 4,
-            "maxLevel": 4,
-            "trait": "Damage",
-            "value": 0.031,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 35,
-            "type": "Small",
-            "family": "Melee",
-            "x": -144.323,
-            "y": 475.379,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 36,
-            "type": "Small",
-            "family": "Melee",
-            "x": -241.011,
-            "y": 563.603,
+            "x": -86,
+            "y": 692.64,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Damage",
             "value": 0.029,
@@ -544,88 +439,28 @@
             "needClear": 0
         },
         {
-            "id": 37,
-            "type": "Level",
+            "id": 30,
+            "type": "Skill",
             "family": "Melee",
-            "x": -120.506,
-            "y": 596.049,
-            "ring": 3,
-            "cost": 5,
-            "maxLevel": 4,
-            "trait": "MaxHp",
-            "value": 0.035,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 38,
-            "type": "Gate",
-            "family": "Melee",
-            "x": 80.08,
-            "y": 755.346,
+            "x": 0,
+            "y": 846.56,
             "ring": 4,
-            "cost": 15,
+            "cost": 50,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
             "familyScoped": false,
-            "skillId": 0,
-            "needClear": 1
-        },
-        {
-            "id": 39,
-            "type": "Small",
-            "family": "Melee",
-            "x": 218.264,
-            "y": 520.707,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2208,
             "needClear": 0
         },
         {
-            "id": 40,
+            "id": 31,
             "type": "Small",
             "family": "Melee",
-            "x": 91.536,
-            "y": 516.263,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 41,
-            "type": "Small",
-            "family": "Melee",
-            "x": -35.192,
-            "y": 511.818,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 42,
-            "type": "Small",
-            "family": "Melee",
-            "x": 0,
-            "y": 1014.816,
+            "x": 86,
+            "y": 846.56,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "MaxHp",
             "value": 0.032,
@@ -634,28 +469,133 @@
             "needClear": 0
         },
         {
-            "id": 43,
+            "id": 32,
             "type": "Level",
             "family": "Melee",
             "x": 0,
-            "y": 1120.526,
+            "y": 910.2,
             "ring": 4,
-            "cost": 8,
+            "cost": 17,
             "maxLevel": 4,
-            "trait": "Damage",
+            "trait": "MaxHp",
             "value": 0.038,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
-            "id": 44,
+            "id": 33,
+            "type": "Small",
+            "family": "Melee",
+            "x": -86,
+            "y": 846.56,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.032,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 34,
+            "type": "Small",
+            "family": "Melee",
+            "x": 0,
+            "y": 83.62,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.02,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 35,
+            "type": "Small",
+            "family": "Melee",
+            "x": -104.104,
+            "y": 605.661,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.029,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 36,
+            "type": "Gate",
+            "family": "Melee",
+            "x": 79.8,
+            "y": 756.28,
+            "ring": 4,
+            "cost": 33,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 1
+        },
+        {
+            "id": 37,
+            "type": "Small",
+            "family": "Melee",
+            "x": 0,
+            "y": 537.077,
+            "ring": 2,
+            "cost": 3,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.026,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 38,
+            "type": "Small",
+            "family": "Melee",
+            "x": 0,
+            "y": 1016.02,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.032,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 39,
+            "type": "Small",
+            "family": "Melee",
+            "x": 0,
+            "y": 1121.84,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.032,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 40,
             "type": "Keystone",
             "family": "Melee",
             "x": 0,
-            "y": 1226.236,
+            "y": 1227.66,
             "ring": 4,
-            "cost": 77,
+            "cost": 167,
             "maxLevel": 1,
             "trait": "Damage",
             "value": 0.25,
@@ -666,11 +606,11 @@
             "desc": "근접 계열 피해 +25%"
         },
         {
-            "id": 45,
+            "id": 41,
             "type": "Skill",
             "family": "Wave",
-            "x": 298.338,
-            "y": 57.773,
+            "x": 288.25,
+            "y": 88.354,
             "ring": 0,
             "cost": 6,
             "maxLevel": 1,
@@ -681,11 +621,26 @@
             "needClear": 0
         },
         {
-            "id": 46,
+            "id": 42,
             "type": "Small",
             "family": "Wave",
-            "x": 384.245,
-            "y": 76.11,
+            "x": 208.797,
+            "y": 64,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.025,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 43,
+            "type": "Small",
+            "family": "Wave",
+            "x": 321.161,
+            "y": 29.558,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -696,11 +651,56 @@
             "needClear": 0
         },
         {
+            "id": 44,
+            "type": "Level",
+            "family": "Wave",
+            "x": 367.704,
+            "y": 112.708,
+            "ring": 0,
+            "cost": 2,
+            "maxLevel": 4,
+            "trait": "Cooldown",
+            "value": 0.018,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 45,
+            "type": "Small",
+            "family": "Wave",
+            "x": 255.34,
+            "y": 147.15,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Cooldown",
+            "value": 0.015,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 46,
+            "type": "Skill",
+            "family": "Wave",
+            "x": 198.947,
+            "y": 187.4,
+            "ring": 0,
+            "cost": 6,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2003,
+            "needClear": 0
+        },
+        {
             "id": 47,
             "type": "Small",
             "family": "Wave",
-            "x": 240.699,
-            "y": 104.543,
+            "x": 130.719,
+            "y": 148.658,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -712,40 +712,10 @@
         },
         {
             "id": 48,
-            "type": "Level",
-            "family": "Wave",
-            "x": 278.233,
-            "y": 0.182,
-            "ring": 0,
-            "cost": 2,
-            "maxLevel": 4,
-            "trait": "Area",
-            "value": 0.03,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 49,
-            "type": "Skill",
-            "family": "Wave",
-            "x": 226.302,
-            "y": 166.386,
-            "ring": 0,
-            "cost": 6,
-            "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
-            "familyScoped": false,
-            "skillId": 2003,
-            "needClear": 0
-        },
-        {
-            "id": 50,
             "type": "Small",
             "family": "Wave",
-            "x": 281.288,
-            "y": 207.936,
+            "x": 267.175,
+            "y": 226.142,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -756,13 +726,28 @@
             "needClear": 0
         },
         {
-            "id": 51,
+            "id": 49,
+            "type": "Small",
+            "family": "Wave",
+            "x": 146.594,
+            "y": 237.889,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.025,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 50,
             "type": "Skill",
             "family": "Wave",
-            "x": 507.178,
-            "y": 84.836,
+            "x": 484.232,
+            "y": 140.248,
             "ring": 1,
-            "cost": 8,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -771,28 +756,13 @@
             "needClear": 0
         },
         {
-            "id": 52,
+            "id": 51,
             "type": "Small",
             "family": "Wave",
-            "x": 590.863,
-            "y": 98.834,
+            "x": 515.576,
+            "y": 80.986,
             "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Cooldown",
-            "value": 0.017,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 53,
-            "type": "Small",
-            "family": "Wave",
-            "x": 488.242,
-            "y": 146.698,
-            "ring": 1,
-            "cost": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.029,
@@ -801,13 +771,43 @@
             "needClear": 0
         },
         {
+            "id": 52,
+            "type": "Level",
+            "family": "Wave",
+            "x": 564.316,
+            "y": 163.443,
+            "ring": 1,
+            "cost": 3,
+            "maxLevel": 4,
+            "trait": "Area",
+            "value": 0.035,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 53,
+            "type": "Small",
+            "family": "Wave",
+            "x": 452.887,
+            "y": 199.511,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Cooldown",
+            "value": 0.017,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
             "id": 54,
             "type": "Skill",
             "family": "Wave",
-            "x": 356.531,
-            "y": 280.261,
+            "x": 406.249,
+            "y": 240.2,
             "ring": 1,
-            "cost": 8,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -819,10 +819,10 @@
             "id": 55,
             "type": "Small",
             "family": "Wave",
-            "x": 411.217,
-            "y": 328.848,
+            "x": 339.062,
+            "y": 200.475,
             "ring": 1,
-            "cost": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.029,
@@ -834,13 +834,13 @@
             "id": 56,
             "type": "Small",
             "family": "Wave",
-            "x": 269.292,
-            "y": 296.272,
+            "x": 473.436,
+            "y": 279.926,
             "ring": 1,
-            "cost": 1,
+            "cost": 2,
             "maxLevel": 1,
-            "trait": "Cooldown",
-            "value": 0.017,
+            "trait": "Area",
+            "value": 0.029,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -849,10 +849,10 @@
             "id": 57,
             "type": "Small",
             "family": "Wave",
-            "x": 378.42,
-            "y": 221.701,
+            "x": 352.566,
+            "y": 289.919,
             "ring": 1,
-            "cost": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.029,
@@ -864,10 +864,10 @@
             "id": 58,
             "type": "Skill",
             "family": "Wave",
-            "x": 630.466,
-            "y": 269.08,
+            "x": 683.003,
+            "y": 186.46,
             "ring": 2,
-            "cost": 12,
+            "cost": 17,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -879,10 +879,10 @@
             "id": 59,
             "type": "Small",
             "family": "Wave",
-            "x": 678.515,
-            "y": 216.532,
+            "x": 712.769,
+            "y": 126.754,
             "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Cooldown",
             "value": 0.02,
@@ -894,10 +894,10 @@
             "id": 60,
             "type": "Small",
             "family": "Wave",
-            "x": 716.243,
-            "y": 270.577,
+            "x": 763.688,
+            "y": 208.487,
             "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Cooldown",
             "value": 0.02,
@@ -907,42 +907,27 @@
         },
         {
             "id": 61,
-            "type": "Level",
+            "type": "Small",
             "family": "Wave",
-            "x": 675.108,
-            "y": 323.245,
+            "x": 653.237,
+            "y": 246.167,
             "ring": 2,
-            "cost": 4,
-            "maxLevel": 4,
+            "cost": 3,
+            "maxLevel": 1,
             "trait": "Cooldown",
-            "value": 0.023,
+            "value": 0.02,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 62,
-            "type": "Small",
-            "family": "Wave",
-            "x": 592.93,
-            "y": 326.114,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.033,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 63,
             "type": "Skill",
             "family": "Wave",
-            "x": 926.314,
-            "y": 99.285,
-            "ring": 3,
-            "cost": 16,
+            "x": 559.717,
+            "y": 344.479,
+            "ring": 2,
+            "cost": 17,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -951,16 +936,31 @@
             "needClear": 0
         },
         {
-            "id": 64,
+            "id": 63,
             "type": "Small",
             "family": "Wave",
-            "x": 1011.226,
-            "y": 108.387,
-            "ring": 3,
+            "x": 614.709,
+            "y": 295.55,
+            "ring": 2,
             "cost": 3,
             "maxLevel": 1,
             "trait": "Area",
-            "value": 0.036,
+            "value": 0.033,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 64,
+            "type": "Level",
+            "family": "Wave",
+            "x": 625.837,
+            "y": 385.173,
+            "ring": 2,
+            "cost": 6,
+            "maxLevel": 4,
+            "trait": "Area",
+            "value": 0.039,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -969,40 +969,40 @@
             "id": 65,
             "type": "Small",
             "family": "Wave",
-            "x": 914.003,
-            "y": 162.056,
-            "ring": 3,
+            "x": 504.725,
+            "y": 393.408,
+            "ring": 2,
             "cost": 3,
             "maxLevel": 1,
             "trait": "Cooldown",
-            "value": 0.022,
+            "value": 0.02,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 66,
-            "type": "Small",
+            "type": "Skill",
             "family": "Wave",
-            "x": 841.402,
-            "y": 90.184,
+            "x": 884.338,
+            "y": 226.93,
             "ring": 3,
-            "cost": 3,
+            "cost": 29,
             "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.036,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2026,
             "needClear": 0
         },
         {
             "id": 67,
             "type": "Small",
             "family": "Wave",
-            "x": 938.626,
-            "y": 36.516,
+            "x": 912.515,
+            "y": 166.802,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.036,
@@ -1012,16 +1012,16 @@
         },
         {
             "id": 68,
-            "type": "Notable",
+            "type": "Level",
             "family": "Wave",
-            "x": 579.472,
-            "y": 543.377,
+            "x": 965.592,
+            "y": 247.78,
             "ring": 3,
-            "cost": 14,
-            "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.145,
-            "familyScoped": true,
+            "cost": 10,
+            "maxLevel": 4,
+            "trait": "Cooldown",
+            "value": 0.026,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
@@ -1029,10 +1029,10 @@
             "id": 69,
             "type": "Small",
             "family": "Wave",
-            "x": 657.082,
-            "y": 554.683,
+            "x": 856.162,
+            "y": 287.057,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Cooldown",
             "value": 0.022,
@@ -1042,12 +1042,27 @@
         },
         {
             "id": 70,
+            "type": "Skill",
+            "family": "Wave",
+            "x": 707.746,
+            "y": 453.271,
+            "ring": 3,
+            "cost": 29,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2204,
+            "needClear": 0
+        },
+        {
+            "id": 71,
             "type": "Small",
             "family": "Wave",
-            "x": 576.226,
-            "y": 601.803,
+            "x": 764.026,
+            "y": 405.151,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Cooldown",
             "value": 0.022,
@@ -1056,31 +1071,16 @@
             "needClear": 0
         },
         {
-            "id": 71,
-            "type": "Notable",
-            "family": "Wave",
-            "x": 990.733,
-            "y": 422.84,
-            "ring": 4,
-            "cost": 19,
-            "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.16,
-            "familyScoped": true,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
             "id": 72,
-            "type": "Small",
+            "type": "Level",
             "family": "Wave",
-            "x": 1065.038,
-            "y": 454.553,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
+            "x": 772.774,
+            "y": 494.918,
+            "ring": 3,
+            "cost": 10,
+            "maxLevel": 4,
             "trait": "Cooldown",
-            "value": 0.024,
+            "value": 0.026,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -1089,40 +1089,40 @@
             "id": 73,
             "type": "Small",
             "family": "Wave",
-            "x": 947.833,
-            "y": 477.769,
-            "ring": 4,
-            "cost": 4,
+            "x": 651.467,
+            "y": 501.392,
+            "ring": 3,
+            "cost": 5,
             "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.04,
+            "trait": "Cooldown",
+            "value": 0.022,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 74,
-            "type": "Level",
+            "type": "Skill",
             "family": "Wave",
-            "x": 916.429,
-            "y": 391.127,
+            "x": 990.733,
+            "y": 423.28,
             "ring": 4,
-            "cost": 8,
-            "maxLevel": 4,
-            "trait": "Cooldown",
-            "value": 0.029,
+            "cost": 50,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2207,
             "needClear": 0
         },
         {
             "id": 75,
             "type": "Small",
             "family": "Wave",
-            "x": 1033.633,
-            "y": 367.911,
+            "x": 916.255,
+            "y": 391.46,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.04,
@@ -1134,8 +1134,53 @@
             "id": 76,
             "type": "Small",
             "family": "Wave",
-            "x": 120.35,
-            "y": 52.272,
+            "x": 1033.733,
+            "y": 368.166,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.04,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 77,
+            "type": "Level",
+            "family": "Wave",
+            "x": 1065.211,
+            "y": 455.1,
+            "ring": 4,
+            "cost": 17,
+            "maxLevel": 4,
+            "trait": "Cooldown",
+            "value": 0.029,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 78,
+            "type": "Small",
+            "family": "Wave",
+            "x": 947.733,
+            "y": 478.394,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.04,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 79,
+            "type": "Small",
+            "family": "Wave",
+            "x": 104.398,
+            "y": 32,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -1146,88 +1191,28 @@
             "needClear": 0
         },
         {
-            "id": 77,
-            "type": "Level",
-            "family": "Wave",
-            "x": 80.604,
-            "y": 141.746,
-            "ring": 0,
-            "cost": 2,
-            "maxLevel": 4,
-            "trait": "Area",
-            "value": 0.03,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 78,
-            "type": "Small",
-            "family": "Wave",
-            "x": 634.689,
-            "y": 157.683,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Cooldown",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 79,
-            "type": "Small",
-            "family": "Wave",
-            "x": 778.822,
-            "y": 180.381,
-            "ring": 3,
-            "cost": 3,
-            "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.036,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
             "id": 80,
             "type": "Small",
             "family": "Wave",
-            "x": 696.523,
-            "y": 365.279,
-            "ring": 3,
-            "cost": 3,
+            "x": 65.359,
+            "y": 74.329,
+            "ring": 0,
+            "cost": 1,
             "maxLevel": 1,
-            "trait": "Cooldown",
-            "value": 0.022,
+            "trait": "Area",
+            "value": 0.025,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 81,
-            "type": "Level",
-            "family": "Wave",
-            "x": 676.803,
-            "y": 459.981,
-            "ring": 3,
-            "cost": 5,
-            "maxLevel": 4,
-            "trait": "Area",
-            "value": 0.044,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 82,
             "type": "Gate",
             "family": "Wave",
-            "x": 979.627,
-            "y": 202.633,
+            "x": 844.515,
+            "y": 443.189,
             "ring": 4,
-            "cost": 15,
+            "cost": 33,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -1236,28 +1221,13 @@
             "needClear": 1
         },
         {
-            "id": 83,
-            "type": "Level",
-            "family": "Wave",
-            "x": 948.028,
-            "y": 296.881,
-            "ring": 4,
-            "cost": 8,
-            "maxLevel": 4,
-            "trait": "Cooldown",
-            "value": 0.029,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 84,
+            "id": 82,
             "type": "Small",
             "family": "Wave",
-            "x": 862.618,
-            "y": 240.58,
+            "x": 810.094,
+            "y": 346.104,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Cooldown",
             "value": 0.022,
@@ -1266,43 +1236,13 @@
             "needClear": 0
         },
         {
-            "id": 85,
-            "type": "Level",
-            "family": "Wave",
-            "x": 811.234,
-            "y": 319.106,
-            "ring": 3,
-            "cost": 5,
-            "maxLevel": 4,
-            "trait": "Area",
-            "value": 0.044,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 86,
+            "id": 83,
             "type": "Small",
             "family": "Wave",
-            "x": 759.85,
-            "y": 397.632,
-            "ring": 3,
-            "cost": 3,
-            "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.036,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 87,
-            "type": "Small",
-            "family": "Wave",
-            "x": 1188.88,
-            "y": 507.408,
+            "x": 1189.053,
+            "y": 508.01,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.04,
@@ -1311,28 +1251,28 @@
             "needClear": 0
         },
         {
-            "id": 88,
+            "id": 84,
             "type": "Small",
             "family": "Wave",
-            "x": 1312.722,
-            "y": 560.263,
+            "x": 1312.894,
+            "y": 560.92,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
-            "trait": "Cooldown",
-            "value": 0.024,
+            "trait": "Area",
+            "value": 0.04,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
-            "id": 89,
+            "id": 85,
             "type": "Keystone",
             "family": "Wave",
-            "x": 1436.562,
-            "y": 613.118,
+            "x": 1436.736,
+            "y": 613.83,
             "ring": 4,
-            "cost": 77,
+            "cost": 167,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.35,
@@ -1343,11 +1283,11 @@
             "desc": "파동 계열 범위 +35%"
         },
         {
-            "id": 90,
+            "id": 86,
             "type": "Skill",
             "family": "Throw",
-            "x": 223.832,
-            "y": -160.63,
+            "x": 247.526,
+            "y": -140.551,
             "ring": 0,
             "cost": 6,
             "maxLevel": 1,
@@ -1358,11 +1298,11 @@
             "needClear": 0
         },
         {
-            "id": 91,
+            "id": 87,
             "type": "Small",
             "family": "Throw",
-            "x": 281.288,
-            "y": -207.936,
+            "x": 179.298,
+            "y": -101.809,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -1373,11 +1313,71 @@
             "needClear": 0
         },
         {
+            "id": 88,
+            "type": "Small",
+            "family": "Throw",
+            "x": 195.173,
+            "y": -191.04,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.02,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 89,
+            "type": "Level",
+            "family": "Throw",
+            "x": 315.755,
+            "y": -179.292,
+            "ring": 0,
+            "cost": 2,
+            "maxLevel": 4,
+            "trait": "CritChance",
+            "value": 0.018,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 90,
+            "type": "Small",
+            "family": "Throw",
+            "x": 299.88,
+            "y": -90.062,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.015,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 91,
+            "type": "Skill",
+            "family": "Throw",
+            "x": 318.789,
+            "y": -33.797,
+            "ring": 0,
+            "cost": 6,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2021,
+            "needClear": 0
+        },
+        {
             "id": 92,
             "type": "Small",
             "family": "Throw",
-            "x": 242.824,
-            "y": -101.823,
+            "x": 239.335,
+            "y": -9.443,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -1391,8 +1391,8 @@
             "id": 93,
             "type": "Level",
             "family": "Throw",
-            "x": 137.742,
-            "y": -179.502,
+            "x": 398.242,
+            "y": -58.151,
             "ring": 0,
             "cost": 2,
             "maxLevel": 4,
@@ -1406,40 +1406,10 @@
             "id": 94,
             "type": "Skill",
             "family": "Throw",
-            "x": 297.377,
-            "y": -57.736,
-            "ring": 0,
-            "cost": 6,
-            "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
-            "familyScoped": false,
-            "skillId": 2021,
-            "needClear": 0
-        },
-        {
-            "id": 95,
-            "type": "Small",
-            "family": "Throw",
-            "x": 384.245,
-            "y": -76.11,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 96,
-            "type": "Skill",
-            "family": "Throw",
-            "x": 450.333,
-            "y": -192.2,
+            "x": 406.249,
+            "y": -240.2,
             "ring": 1,
-            "cost": 8,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -1448,58 +1418,58 @@
             "needClear": 0
         },
         {
-            "id": 97,
+            "id": 95,
             "type": "Small",
             "family": "Throw",
-            "x": 524.638,
-            "y": -223.913,
+            "x": 352.566,
+            "y": -289.919,
             "ring": 1,
-            "cost": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.023,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 96,
+            "type": "Small",
+            "family": "Throw",
+            "x": 473.436,
+            "y": -279.926,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "CritChance",
             "value": 0.017,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 97,
+            "type": "Small",
+            "family": "Throw",
+            "x": 459.932,
+            "y": -190.481,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 98,
-            "type": "Small",
-            "family": "Throw",
-            "x": 493.233,
-            "y": -137.271,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.017,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 99,
-            "type": "Small",
-            "family": "Throw",
-            "x": 376.029,
-            "y": -160.487,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.017,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 100,
             "type": "Skill",
             "family": "Throw",
-            "x": 472.798,
-            "y": -409.22,
-            "ring": 2,
-            "cost": 12,
+            "x": 484.232,
+            "y": -140.248,
+            "ring": 1,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -1508,43 +1478,58 @@
             "needClear": 0
         },
         {
-            "id": 101,
+            "id": 99,
             "type": "Small",
             "family": "Throw",
-            "x": 472.658,
-            "y": -467.695,
-            "ring": 2,
+            "x": 404.147,
+            "y": -117.053,
+            "ring": 1,
             "cost": 2,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.026,
+            "value": 0.023,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 100,
+            "type": "Level",
+            "family": "Throw",
+            "x": 564.316,
+            "y": -163.443,
+            "ring": 1,
+            "cost": 3,
+            "maxLevel": 4,
+            "trait": "CritChance",
+            "value": 0.021,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 101,
+            "type": "Small",
+            "family": "Throw",
+            "x": 515.576,
+            "y": -80.986,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 102,
-            "type": "Small",
-            "family": "Throw",
-            "x": 550.95,
-            "y": -418.266,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 103,
             "type": "Skill",
             "family": "Throw",
-            "x": 715.81,
-            "y": -98.072,
+            "x": 559.717,
+            "y": -344.479,
             "ring": 2,
-            "cost": 12,
+            "cost": 17,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -1553,13 +1538,28 @@
             "needClear": 0
         },
         {
+            "id": 103,
+            "type": "Small",
+            "family": "Throw",
+            "x": 504.725,
+            "y": -393.408,
+            "ring": 2,
+            "cost": 3,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.02,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
             "id": 104,
             "type": "Small",
             "family": "Throw",
-            "x": 706.181,
-            "y": -161.098,
+            "x": 625.837,
+            "y": -385.173,
             "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "CritChance",
             "value": 0.02,
@@ -1571,25 +1571,10 @@
             "id": 105,
             "type": "Small",
             "family": "Throw",
-            "x": 782.349,
-            "y": -138.114,
+            "x": 614.709,
+            "y": -295.55,
             "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 106,
-            "type": "Small",
-            "family": "Throw",
-            "x": 797.342,
-            "y": -78.317,
-            "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "CritChance",
             "value": 0.02,
@@ -1598,13 +1583,28 @@
             "needClear": 0
         },
         {
+            "id": 106,
+            "type": "Skill",
+            "family": "Throw",
+            "x": 683.003,
+            "y": -186.46,
+            "ring": 2,
+            "cost": 17,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2202,
+            "needClear": 0
+        },
+        {
             "id": 107,
             "type": "Small",
             "family": "Throw",
-            "x": 737.374,
-            "y": -36.682,
+            "x": 653.237,
+            "y": -246.167,
             "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Damage",
             "value": 0.026,
@@ -1614,16 +1614,16 @@
         },
         {
             "id": 108,
-            "type": "Notable",
+            "type": "Small",
             "family": "Throw",
-            "x": 810.599,
-            "y": -345.96,
-            "ring": 3,
-            "cost": 14,
+            "x": 763.688,
+            "y": -208.487,
+            "ring": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.116,
-            "familyScoped": true,
+            "value": 0.026,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
@@ -1631,43 +1631,43 @@
             "id": 109,
             "type": "Small",
             "family": "Throw",
-            "x": 884.905,
-            "y": -377.673,
-            "ring": 3,
+            "x": 712.769,
+            "y": -126.754,
+            "ring": 2,
             "cost": 3,
             "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.022,
+            "trait": "Damage",
+            "value": 0.026,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 110,
-            "type": "Small",
+            "type": "Skill",
             "family": "Throw",
-            "x": 853.499,
-            "y": -291.031,
+            "x": 810.6,
+            "y": -346.32,
             "ring": 3,
-            "cost": 3,
+            "cost": 29,
             "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.022,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2203,
             "needClear": 0
         },
         {
             "id": 111,
             "type": "Small",
             "family": "Throw",
-            "x": 736.295,
-            "y": -314.247,
+            "x": 736.122,
+            "y": -314.5,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.029,
+            "trait": "CritChance",
+            "value": 0.022,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -1676,10 +1676,10 @@
             "id": 112,
             "type": "Small",
             "family": "Throw",
-            "x": 767.699,
-            "y": -400.889,
+            "x": 767.6,
+            "y": -401.434,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "CritChance",
             "value": 0.022,
@@ -1689,16 +1689,16 @@
         },
         {
             "id": 113,
-            "type": "Notable",
+            "type": "Small",
             "family": "Throw",
-            "x": 993.211,
-            "y": -427.188,
-            "ring": 4,
-            "cost": 19,
+            "x": 885.078,
+            "y": -378.14,
+            "ring": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Damage",
-            "value": 0.128,
-            "familyScoped": true,
+            "value": 0.029,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
@@ -1706,115 +1706,10 @@
             "id": 114,
             "type": "Small",
             "family": "Throw",
-            "x": 1065.038,
-            "y": -454.553,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.032,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 115,
-            "type": "Small",
-            "family": "Throw",
-            "x": 1033.633,
-            "y": -367.911,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.032,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 116,
-            "type": "Small",
-            "family": "Throw",
-            "x": 947.833,
-            "y": -477.769,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.024,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 117,
-            "type": "Small",
-            "family": "Throw",
-            "x": 121.412,
-            "y": -50.911,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 118,
-            "type": "Small",
-            "family": "Throw",
-            "x": 139.581,
-            "y": -0.786,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 119,
-            "type": "Small",
-            "family": "Throw",
-            "x": 507.312,
-            "y": -305.173,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 120,
-            "type": "Small",
-            "family": "Throw",
-            "x": 615.41,
-            "y": -192.505,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "Damage",
-            "value": 0.026,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 121,
-            "type": "Small",
-            "family": "Throw",
-            "x": 648.417,
-            "y": -365.397,
+            "x": 853.6,
+            "y": -291.206,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "CritChance",
             "value": 0.022,
@@ -1823,58 +1718,28 @@
             "needClear": 0
         },
         {
-            "id": 122,
-            "type": "Gate",
+            "id": 115,
+            "type": "Skill",
             "family": "Throw",
-            "x": 962.506,
-            "y": -373.325,
+            "x": 990.733,
+            "y": -423.28,
             "ring": 4,
-            "cost": 15,
+            "cost": 50,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
             "familyScoped": false,
-            "skillId": 0,
-            "needClear": 1
-        },
-        {
-            "id": 123,
-            "type": "Small",
-            "family": "Throw",
-            "x": 602.693,
-            "y": -332.543,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2210,
             "needClear": 0
         },
         {
-            "id": 124,
-            "type": "Level",
-            "family": "Throw",
-            "x": 654.437,
-            "y": -246.82,
-            "ring": 2,
-            "cost": 4,
-            "maxLevel": 4,
-            "trait": "Damage",
-            "value": 0.031,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 125,
+            "id": 116,
             "type": "Small",
             "family": "Throw",
-            "x": 1188.88,
-            "y": -507.408,
+            "x": 947.733,
+            "y": -478.394,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "Damage",
             "value": 0.032,
@@ -1883,13 +1748,13 @@
             "needClear": 0
         },
         {
-            "id": 126,
+            "id": 117,
             "type": "Small",
             "family": "Throw",
-            "x": 1312.722,
-            "y": -560.263,
+            "x": 1065.211,
+            "y": -455.1,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "CritChance",
             "value": 0.024,
@@ -1898,13 +1763,88 @@
             "needClear": 0
         },
         {
-            "id": 127,
+            "id": 118,
+            "type": "Small",
+            "family": "Throw",
+            "x": 1033.733,
+            "y": -368.166,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.032,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 119,
+            "type": "Small",
+            "family": "Throw",
+            "x": 89.649,
+            "y": -50.905,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Damage",
+            "value": 0.02,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 120,
+            "type": "Gate",
+            "family": "Throw",
+            "x": 964.878,
+            "y": -378.14,
+            "ring": 4,
+            "cost": 33,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 1
+        },
+        {
+            "id": 121,
+            "type": "Small",
+            "family": "Throw",
+            "x": 1189.053,
+            "y": -508.01,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.024,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 122,
+            "type": "Level",
+            "family": "Throw",
+            "x": 1312.894,
+            "y": -560.92,
+            "ring": 4,
+            "cost": 17,
+            "maxLevel": 4,
+            "trait": "Damage",
+            "value": 0.038,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 123,
             "type": "Keystone",
             "family": "Throw",
-            "x": 1436.562,
-            "y": -613.118,
+            "x": 1436.736,
+            "y": -613.83,
             "ring": 4,
-            "cost": 77,
+            "cost": 167,
             "maxLevel": 1,
             "trait": "Count",
             "value": 1,
@@ -1915,11 +1855,11 @@
             "desc": "투척 계열 발사체 +1"
         },
         {
-            "id": 128,
+            "id": 124,
             "type": "Skill",
             "family": "Field",
-            "x": -125.286,
-            "y": -213.611,
+            "x": 0,
+            "y": -230.88,
             "ring": 0,
             "cost": 6,
             "maxLevel": 1,
@@ -1930,58 +1870,73 @@
             "needClear": 0
         },
         {
-            "id": 129,
+            "id": 125,
             "type": "Small",
             "family": "Field",
-            "x": -154.154,
-            "y": -271.089,
+            "x": 0,
+            "y": -167.24,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.025,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 130,
-            "type": "Small",
-            "family": "Field",
-            "x": -35.781,
-            "y": -204.67,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.025,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 131,
-            "type": "Level",
-            "family": "Field",
-            "x": -172.779,
-            "y": -162.097,
-            "ring": 0,
-            "cost": 2,
-            "maxLevel": 4,
             "trait": "Area",
-            "value": 0.024,
+            "value": 0.02,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
-            "id": 132,
+            "id": 126,
+            "type": "Small",
+            "family": "Field",
+            "x": -86,
+            "y": -230.88,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Duration",
+            "value": 0.025,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 127,
+            "type": "Small",
+            "family": "Field",
+            "x": 0,
+            "y": -294.52,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.02,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 128,
+            "type": "Small",
+            "family": "Field",
+            "x": 86,
+            "y": -230.88,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "Duration",
+            "value": 0.025,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 129,
             "type": "Skill",
             "family": "Field",
-            "x": 53.145,
-            "y": -227.68,
-            "ring": 0,
-            "cost": 6,
+            "x": -117.947,
+            "y": -374.771,
+            "ring": 1,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -1990,16 +1945,61 @@
             "needClear": 0
         },
         {
+            "id": 130,
+            "type": "Small",
+            "family": "Field",
+            "x": -98.44,
+            "y": -312.789,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.023,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 131,
+            "type": "Small",
+            "family": "Field",
+            "x": -201.706,
+            "y": -360.336,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.023,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 132,
+            "type": "Level",
+            "family": "Field",
+            "x": -137.454,
+            "y": -436.752,
+            "ring": 1,
+            "cost": 3,
+            "maxLevel": 4,
+            "trait": "Duration",
+            "value": 0.035,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
             "id": 133,
             "type": "Small",
             "family": "Field",
-            "x": 80.331,
-            "y": -294.029,
-            "ring": 0,
-            "cost": 1,
+            "x": -34.189,
+            "y": -389.206,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "Duration",
-            "value": 0.025,
+            "value": 0.029,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2008,10 +2008,10 @@
             "id": 134,
             "type": "Skill",
             "family": "Field",
-            "x": 0,
-            "y": -384.4,
+            "x": 117.947,
+            "y": -374.771,
             "ring": 1,
-            "cost": 8,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -2023,10 +2023,10 @@
             "id": 135,
             "type": "Small",
             "family": "Field",
-            "x": 0,
-            "y": -447.826,
+            "x": 98.44,
+            "y": -312.789,
             "ring": 1,
-            "cost": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.023,
@@ -2038,13 +2038,13 @@
             "id": 136,
             "type": "Small",
             "family": "Field",
-            "x": 85.8,
-            "y": -384.4,
+            "x": 34.189,
+            "y": -389.206,
             "ring": 1,
-            "cost": 1,
+            "cost": 2,
             "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.029,
+            "trait": "Area",
+            "value": 0.023,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2053,55 +2053,55 @@
             "id": 137,
             "type": "Level",
             "family": "Field",
-            "x": 0,
-            "y": -320.974,
+            "x": 137.454,
+            "y": -436.752,
             "ring": 1,
             "cost": 3,
             "maxLevel": 4,
-            "trait": "Area",
-            "value": 0.028,
+            "trait": "Duration",
+            "value": 0.035,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 138,
-            "type": "Skill",
+            "type": "Small",
             "family": "Field",
-            "x": 0,
-            "y": -538.16,
-            "ring": 2,
-            "cost": 12,
+            "x": 201.706,
+            "y": -360.336,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
+            "trait": "Area",
+            "value": 0.023,
             "familyScoped": false,
-            "skillId": 2103,
+            "skillId": 0,
             "needClear": 0
         },
         {
             "id": 139,
-            "type": "Small",
+            "type": "Skill",
             "family": "Field",
-            "x": -51.48,
-            "y": -582.558,
+            "x": 0,
+            "y": -538.72,
             "ring": 2,
-            "cost": 2,
+            "cost": 17,
             "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.033,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2025,
             "needClear": 0
         },
         {
             "id": 140,
             "type": "Small",
             "family": "Field",
-            "x": 51.48,
-            "y": -582.558,
+            "x": 0,
+            "y": -475.08,
             "ring": 2,
-            "cost": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Duration",
             "value": 0.033,
@@ -2111,30 +2111,30 @@
         },
         {
             "id": 141,
-            "type": "Notable",
+            "type": "Small",
             "family": "Field",
-            "x": 0,
-            "y": -691.92,
-            "ring": 3,
-            "cost": 14,
+            "x": -86,
+            "y": -538.72,
+            "ring": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "Duration",
-            "value": 0.145,
-            "familyScoped": true,
+            "value": 0.033,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 142,
-            "type": "Small",
+            "type": "Level",
             "family": "Field",
             "x": 0,
-            "y": -755.346,
-            "ring": 3,
-            "cost": 3,
-            "maxLevel": 1,
+            "y": -602.36,
+            "ring": 2,
+            "cost": 6,
+            "maxLevel": 4,
             "trait": "Area",
-            "value": 0.029,
+            "value": 0.031,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2143,10 +2143,40 @@
             "id": 143,
             "type": "Small",
             "family": "Field",
-            "x": 85.8,
-            "y": -691.92,
-            "ring": 3,
+            "x": 86,
+            "y": -538.72,
+            "ring": 2,
             "cost": 3,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.026,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 144,
+            "type": "Skill",
+            "family": "Field",
+            "x": 0,
+            "y": -692.64,
+            "ring": 3,
+            "cost": 29,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2103,
+            "needClear": 0
+        },
+        {
+            "id": 145,
+            "type": "Small",
+            "family": "Field",
+            "x": -86,
+            "y": -692.64,
+            "ring": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Duration",
             "value": 0.036,
@@ -2155,13 +2185,13 @@
             "needClear": 0
         },
         {
-            "id": 144,
+            "id": 146,
             "type": "Level",
             "family": "Field",
             "x": 0,
-            "y": -628.494,
+            "y": -756.28,
             "ring": 3,
-            "cost": 5,
+            "cost": 10,
             "maxLevel": 4,
             "trait": "Duration",
             "value": 0.044,
@@ -2170,13 +2200,13 @@
             "needClear": 0
         },
         {
-            "id": 145,
+            "id": 147,
             "type": "Small",
             "family": "Field",
-            "x": -85.8,
-            "y": -691.92,
+            "x": 86,
+            "y": -692.64,
             "ring": 3,
-            "cost": 3,
+            "cost": 5,
             "maxLevel": 1,
             "trait": "Area",
             "value": 0.029,
@@ -2185,58 +2215,28 @@
             "needClear": 0
         },
         {
-            "id": 146,
-            "type": "Notable",
-            "family": "Field",
-            "x": 0.49,
-            "y": -846.172,
-            "ring": 4,
-            "cost": 19,
-            "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.16,
-            "familyScoped": true,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 147,
-            "type": "Small",
-            "family": "Field",
-            "x": -85.585,
-            "y": -850.167,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.04,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
             "id": 148,
-            "type": "Small",
+            "type": "Skill",
             "family": "Field",
-            "x": -41.135,
-            "y": -901.342,
+            "x": 0,
+            "y": -846.56,
             "ring": 4,
-            "cost": 4,
+            "cost": 50,
             "maxLevel": 1,
-            "trait": "Duration",
-            "value": 0.04,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2206,
             "needClear": 0
         },
         {
             "id": 149,
             "type": "Small",
             "family": "Field",
-            "x": 41.135,
-            "y": -901.342,
+            "x": -86,
+            "y": -846.56,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "Duration",
             "value": 0.04,
@@ -2246,15 +2246,15 @@
         },
         {
             "id": 150,
-            "type": "Small",
+            "type": "Level",
             "family": "Field",
-            "x": 85.585,
-            "y": -850.167,
+            "x": 0,
+            "y": -910.2,
             "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
+            "cost": 17,
+            "maxLevel": 4,
             "trait": "Duration",
-            "value": 0.04,
+            "value": 0.048,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2263,8 +2263,23 @@
             "id": 151,
             "type": "Small",
             "family": "Field",
-            "x": -17.891,
-            "y": -102.334,
+            "x": 86,
+            "y": -846.56,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "Area",
+            "value": 0.032,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 152,
+            "type": "Small",
+            "family": "Field",
+            "x": 0,
+            "y": -83.62,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -2275,28 +2290,13 @@
             "needClear": 0
         },
         {
-            "id": 152,
-            "type": "Small",
-            "family": "Field",
-            "x": 68.87,
-            "y": -89.751,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.02,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
             "id": 153,
             "type": "Gate",
             "family": "Field",
-            "x": -43.283,
-            "y": -802.264,
+            "x": 79.8,
+            "y": -756.28,
             "ring": 4,
-            "cost": 15,
+            "cost": 33,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -2308,28 +2308,28 @@
             "id": 154,
             "type": "Small",
             "family": "Field",
-            "x": -41.135,
-            "y": -1007.052,
+            "x": 0,
+            "y": -1016.02,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
-            "trait": "Area",
-            "value": 0.032,
+            "trait": "Duration",
+            "value": 0.04,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 155,
-            "type": "Level",
+            "type": "Small",
             "family": "Field",
-            "x": -41.135,
-            "y": -1112.762,
+            "x": 0,
+            "y": -1121.84,
             "ring": 4,
             "cost": 8,
-            "maxLevel": 4,
+            "maxLevel": 1,
             "trait": "Duration",
-            "value": 0.048,
+            "value": 0.04,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2338,10 +2338,10 @@
             "id": 156,
             "type": "Keystone",
             "family": "Field",
-            "x": -41.135,
-            "y": -1218.472,
+            "x": 0,
+            "y": -1227.66,
             "ring": 4,
-            "cost": 77,
+            "cost": 167,
             "maxLevel": 1,
             "trait": "Duration",
             "value": 0.4,
@@ -2356,7 +2356,7 @@
             "type": "Skill",
             "family": "Gaze",
             "x": -270.2,
-            "y": -115.32,
+            "y": -115.44,
             "ring": 0,
             "cost": 6,
             "maxLevel": 1,
@@ -2370,263 +2370,8 @@
             "id": 158,
             "type": "Small",
             "family": "Gaze",
-            "x": -344.505,
-            "y": -147.033,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.012,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 159,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -270.723,
-            "y": -52.889,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.012,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 160,
-            "type": "Skill",
-            "family": "Gaze",
-            "x": -450.333,
-            "y": -192.2,
-            "ring": 1,
-            "cost": 8,
-            "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
-            "familyScoped": false,
-            "skillId": 2014,
-            "needClear": 0
-        },
-        {
-            "id": 161,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -498.382,
-            "y": -139.652,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.034,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 162,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -524.638,
-            "y": -223.913,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.034,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 163,
-            "type": "Level",
-            "family": "Gaze",
-            "x": -412.797,
-            "y": -249.234,
-            "ring": 1,
-            "cost": 3,
-            "maxLevel": 4,
-            "trait": "CritDamage",
-            "value": 0.041,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 164,
-            "type": "Skill",
-            "family": "Gaze",
-            "x": -630.466,
-            "y": -269.08,
-            "ring": 2,
-            "cost": 12,
-            "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
-            "familyScoped": false,
-            "skillId": 2016,
-            "needClear": 0
-        },
-        {
-            "id": 165,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -704.772,
-            "y": -300.793,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.016,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 166,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -587.566,
-            "y": -324.009,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.016,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 167,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -673.366,
-            "y": -214.151,
-            "ring": 2,
-            "cost": 2,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.016,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 168,
-            "type": "Notable",
-            "family": "Gaze",
-            "x": -810.599,
-            "y": -345.96,
-            "ring": 3,
-            "cost": 14,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.174,
-            "familyScoped": true,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 169,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -884.905,
-            "y": -377.673,
-            "ring": 3,
-            "cost": 3,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.044,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 170,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -767.699,
-            "y": -400.889,
-            "ring": 3,
-            "cost": 3,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.044,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 171,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -853.499,
-            "y": -291.031,
-            "ring": 3,
-            "cost": 3,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.044,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 172,
-            "type": "Notable",
-            "family": "Gaze",
-            "x": -990.733,
-            "y": -422.84,
-            "ring": 4,
-            "cost": 19,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.192,
-            "familyScoped": true,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 173,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -1068.487,
-            "y": -412.081,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "CritChance",
-            "value": 0.019,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 174,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -1017.007,
-            "y": -477.997,
-            "ring": 4,
-            "cost": 4,
-            "maxLevel": 1,
-            "trait": "CritDamage",
-            "value": 0.048,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 175,
-            "type": "Small",
-            "family": "Gaze",
-            "x": -86.39,
-            "y": -81.049,
+            "x": -195.722,
+            "y": -83.62,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -2637,28 +2382,253 @@
             "needClear": 0
         },
         {
-            "id": 176,
-            "type": "Gate",
+            "id": 159,
+            "type": "Small",
             "family": "Gaze",
-            "x": -996.377,
-            "y": -337.495,
-            "ring": 4,
-            "cost": 15,
+            "x": -313.2,
+            "y": -60.326,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.03,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 160,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -344.678,
+            "y": -147.26,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.012,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 161,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -227.2,
+            "y": -170.554,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.012,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 162,
+            "type": "Skill",
+            "family": "Gaze",
+            "x": -450.333,
+            "y": -192.4,
+            "ring": 1,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
             "familyScoped": false,
-            "skillId": 0,
-            "needClear": 1
+            "skillId": 2014,
+            "needClear": 0
         },
         {
-            "id": 177,
+            "id": 163,
             "type": "Small",
             "family": "Gaze",
-            "x": -1192.329,
-            "y": -464.936,
+            "x": -493.333,
+            "y": -137.286,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.034,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 164,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -524.811,
+            "y": -224.22,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.034,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 165,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -407.333,
+            "y": -247.514,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.014,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 166,
+            "type": "Skill",
+            "family": "Gaze",
+            "x": -630.467,
+            "y": -269.36,
+            "ring": 2,
+            "cost": 17,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2016,
+            "needClear": 0
+        },
+        {
+            "id": 167,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -673.467,
+            "y": -214.246,
+            "ring": 2,
+            "cost": 3,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.016,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 168,
+            "type": "Level",
+            "family": "Gaze",
+            "x": -704.945,
+            "y": -301.18,
+            "ring": 2,
+            "cost": 6,
+            "maxLevel": 4,
+            "trait": "CritDamage",
+            "value": 0.047,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 169,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -587.467,
+            "y": -324.474,
+            "ring": 2,
+            "cost": 3,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.039,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 170,
+            "type": "Skill",
+            "family": "Gaze",
+            "x": -810.6,
+            "y": -346.32,
+            "ring": 3,
+            "cost": 29,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2205,
+            "needClear": 0
+        },
+        {
+            "id": 171,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -853.6,
+            "y": -291.206,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.044,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 172,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -885.078,
+            "y": -378.14,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.017,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 173,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -767.6,
+            "y": -401.434,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.017,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 174,
+            "type": "Skill",
+            "family": "Gaze",
+            "x": -990.733,
+            "y": -423.28,
             "ring": 4,
-            "cost": 4,
+            "cost": 50,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 2209,
+            "needClear": 0
+        },
+        {
+            "id": 175,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -1033.733,
+            "y": -368.166,
+            "ring": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "CritDamage",
             "value": 0.048,
@@ -2667,13 +2637,13 @@
             "needClear": 0
         },
         {
-            "id": 178,
+            "id": 176,
             "type": "Level",
             "family": "Gaze",
-            "x": -1316.169,
-            "y": -517.791,
+            "x": -1065.211,
+            "y": -455.1,
             "ring": 4,
-            "cost": 8,
+            "cost": 17,
             "maxLevel": 4,
             "trait": "CritDamage",
             "value": 0.058,
@@ -2682,13 +2652,88 @@
             "needClear": 0
         },
         {
+            "id": 177,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -947.733,
+            "y": -478.394,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "CritChance",
+            "value": 0.019,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 178,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -97.861,
+            "y": -41.81,
+            "ring": 0,
+            "cost": 1,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.03,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
             "id": 179,
+            "type": "Gate",
+            "family": "Gaze",
+            "x": -964.878,
+            "y": -378.14,
+            "ring": 4,
+            "cost": 33,
+            "maxLevel": 1,
+            "trait": "None",
+            "value": 0,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 1
+        },
+        {
+            "id": 180,
+            "type": "Small",
+            "family": "Gaze",
+            "x": -1189.053,
+            "y": -508.01,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "CritDamage",
+            "value": 0.048,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 181,
+            "type": "Level",
+            "family": "Gaze",
+            "x": -1312.894,
+            "y": -560.92,
+            "ring": 4,
+            "cost": 17,
+            "maxLevel": 4,
+            "trait": "CritDamage",
+            "value": 0.058,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 182,
             "type": "Keystone",
             "family": "Gaze",
-            "x": -1440.011,
-            "y": -570.646,
+            "x": -1436.736,
+            "y": -613.83,
             "ring": 4,
-            "cost": 77,
+            "cost": 167,
             "maxLevel": 1,
             "trait": "CritDamage",
             "value": 0.6,
@@ -2699,11 +2744,11 @@
             "desc": "시선 계열 치명타 피해 +60%"
         },
         {
-            "id": 180,
+            "id": 183,
             "type": "Skill",
             "family": "Aura",
-            "x": -278.651,
-            "y": 122.977,
+            "x": -270.2,
+            "y": 115.44,
             "ring": 0,
             "cost": 6,
             "maxLevel": 1,
@@ -2714,56 +2759,11 @@
             "needClear": 0
         },
         {
-            "id": 181,
-            "type": "Small",
-            "family": "Aura",
-            "x": -337.912,
-            "y": 166.078,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.025,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 182,
-            "type": "Small",
-            "family": "Aura",
-            "x": -297.893,
-            "y": 63.05,
-            "ring": 0,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "MoveSpeed",
-            "value": 0.012,
-            "familyScoped": false,
-            "skillId": 0,
-            "needClear": 0
-        },
-        {
-            "id": 183,
-            "type": "Skill",
-            "family": "Aura",
-            "x": -323.518,
-            "y": 12.135,
-            "ring": 0,
-            "cost": 6,
-            "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
-            "familyScoped": false,
-            "skillId": 2018,
-            "needClear": 0
-        },
-        {
             "id": 184,
             "type": "Small",
             "family": "Aura",
-            "x": -405.495,
-            "y": 17.935,
+            "x": -195.722,
+            "y": 83.62,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -2775,30 +2775,30 @@
         },
         {
             "id": 185,
-            "type": "Skill",
+            "type": "Small",
             "family": "Aura",
-            "x": -450.333,
-            "y": 192.2,
-            "ring": 1,
-            "cost": 8,
+            "x": -227.2,
+            "y": 170.554,
+            "ring": 0,
+            "cost": 1,
             "maxLevel": 1,
-            "trait": "None",
-            "value": 0,
+            "trait": "MaxHp",
+            "value": 0.025,
             "familyScoped": false,
-            "skillId": 2019,
+            "skillId": 0,
             "needClear": 0
         },
         {
             "id": 186,
-            "type": "Small",
+            "type": "Level",
             "family": "Aura",
-            "x": -524.638,
-            "y": 223.913,
-            "ring": 1,
-            "cost": 1,
-            "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.029,
+            "x": -344.678,
+            "y": 147.26,
+            "ring": 0,
+            "cost": 2,
+            "maxLevel": 4,
+            "trait": "MoveSpeed",
+            "value": 0.014,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2807,13 +2807,13 @@
             "id": 187,
             "type": "Small",
             "family": "Aura",
-            "x": -493.233,
-            "y": 137.271,
-            "ring": 1,
+            "x": -313.2,
+            "y": 60.326,
+            "ring": 0,
             "cost": 1,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.029,
+            "value": 0.025,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2822,28 +2822,28 @@
             "id": 188,
             "type": "Skill",
             "family": "Aura",
-            "x": -630.466,
-            "y": 269.08,
-            "ring": 2,
-            "cost": 12,
+            "x": -406.249,
+            "y": 240.2,
+            "ring": 1,
+            "cost": 10,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
             "familyScoped": false,
-            "skillId": 2101,
+            "skillId": 2018,
             "needClear": 0
         },
         {
             "id": 189,
             "type": "Small",
             "family": "Aura",
-            "x": -656.74,
-            "y": 324.237,
-            "ring": 2,
+            "x": -339.062,
+            "y": 200.475,
+            "ring": 1,
             "cost": 2,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.033,
+            "value": 0.029,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2852,29 +2852,29 @@
             "id": 190,
             "type": "Small",
             "family": "Aura",
-            "x": -708.221,
-            "y": 258.321,
-            "ring": 2,
+            "x": -352.566,
+            "y": 289.919,
+            "ring": 1,
             "cost": 2,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.033,
+            "value": 0.029,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 191,
-            "type": "Notable",
+            "type": "Level",
             "family": "Aura",
-            "x": -810.599,
-            "y": 345.96,
-            "ring": 3,
-            "cost": 14,
-            "maxLevel": 1,
+            "x": -473.436,
+            "y": 279.926,
+            "ring": 1,
+            "cost": 3,
+            "maxLevel": 4,
             "trait": "MaxHp",
-            "value": 0.145,
-            "familyScoped": true,
+            "value": 0.035,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
@@ -2882,43 +2882,43 @@
             "id": 192,
             "type": "Small",
             "family": "Aura",
-            "x": -884.905,
-            "y": 377.673,
-            "ring": 3,
-            "cost": 3,
+            "x": -459.932,
+            "y": 190.481,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "MoveSpeed",
-            "value": 0.017,
+            "value": 0.014,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 193,
-            "type": "Small",
+            "type": "Skill",
             "family": "Aura",
-            "x": -853.499,
-            "y": 291.031,
-            "ring": 3,
-            "cost": 3,
+            "x": -484.232,
+            "y": 140.248,
+            "ring": 1,
+            "cost": 10,
             "maxLevel": 1,
-            "trait": "MoveSpeed",
-            "value": 0.017,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2019,
             "needClear": 0
         },
         {
             "id": 194,
-            "type": "Level",
+            "type": "Small",
             "family": "Aura",
-            "x": -736.295,
-            "y": 314.247,
-            "ring": 3,
-            "cost": 5,
-            "maxLevel": 4,
+            "x": -404.147,
+            "y": 117.053,
+            "ring": 1,
+            "cost": 2,
+            "maxLevel": 1,
             "trait": "MoveSpeed",
-            "value": 0.021,
+            "value": 0.014,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -2927,73 +2927,73 @@
             "id": 195,
             "type": "Small",
             "family": "Aura",
-            "x": -767.699,
-            "y": 400.889,
-            "ring": 3,
-            "cost": 3,
+            "x": -564.316,
+            "y": 163.443,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.036,
+            "value": 0.029,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 196,
-            "type": "Notable",
+            "type": "Small",
             "family": "Aura",
-            "x": -990.733,
-            "y": 422.84,
-            "ring": 4,
-            "cost": 19,
+            "x": -515.576,
+            "y": 80.986,
+            "ring": 1,
+            "cost": 2,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.16,
-            "familyScoped": true,
+            "value": 0.029,
+            "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 197,
-            "type": "Small",
+            "type": "Skill",
             "family": "Aura",
-            "x": -953.196,
-            "y": 479.874,
-            "ring": 4,
-            "cost": 4,
+            "x": -630.467,
+            "y": 269.36,
+            "ring": 2,
+            "cost": 17,
             "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.04,
+            "trait": "None",
+            "value": 0,
             "familyScoped": false,
-            "skillId": 0,
+            "skillId": 2101,
             "needClear": 0
         },
         {
             "id": 198,
             "type": "Small",
             "family": "Aura",
-            "x": -1035.375,
-            "y": 477.005,
-            "ring": 4,
-            "cost": 4,
+            "x": -555.988,
+            "y": 237.54,
+            "ring": 2,
+            "cost": 3,
             "maxLevel": 1,
-            "trait": "MoveSpeed",
-            "value": 0.019,
+            "trait": "MaxHp",
+            "value": 0.033,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 199,
-            "type": "Level",
+            "type": "Small",
             "family": "Aura",
-            "x": -1076.509,
-            "y": 424.337,
-            "ring": 4,
-            "cost": 8,
-            "maxLevel": 4,
-            "trait": "MaxHp",
-            "value": 0.048,
+            "x": -587.467,
+            "y": 324.474,
+            "ring": 2,
+            "cost": 3,
+            "maxLevel": 1,
+            "trait": "MoveSpeed",
+            "value": 0.016,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -3002,13 +3002,13 @@
             "id": 200,
             "type": "Small",
             "family": "Aura",
-            "x": -1038.782,
-            "y": 370.292,
-            "ring": 4,
-            "cost": 4,
+            "x": -704.945,
+            "y": 301.18,
+            "ring": 2,
+            "cost": 3,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.04,
+            "value": 0.033,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
@@ -3017,29 +3017,29 @@
             "id": 201,
             "type": "Small",
             "family": "Aura",
-            "x": -99.817,
-            "y": 19.987,
-            "ring": 0,
-            "cost": 1,
+            "x": -673.467,
+            "y": 214.246,
+            "ring": 2,
+            "cost": 3,
             "maxLevel": 1,
-            "trait": "MaxHp",
-            "value": 0.025,
+            "trait": "MoveSpeed",
+            "value": 0.016,
             "familyScoped": false,
             "skillId": 0,
             "needClear": 0
         },
         {
             "id": 202,
-            "type": "Small",
+            "type": "Notable",
             "family": "Aura",
-            "x": -199.633,
-            "y": 39.976,
-            "ring": 0,
-            "cost": 1,
+            "x": -810.6,
+            "y": 346.32,
+            "ring": 3,
+            "cost": 25,
             "maxLevel": 1,
             "trait": "MaxHp",
-            "value": 0.025,
-            "familyScoped": false,
+            "value": 0.145,
+            "familyScoped": true,
             "skillId": 0,
             "needClear": 0
         },
@@ -3047,8 +3047,113 @@
             "id": 203,
             "type": "Small",
             "family": "Aura",
-            "x": -135.1,
-            "y": -25.947,
+            "x": -767.6,
+            "y": 401.434,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.036,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 204,
+            "type": "Small",
+            "family": "Aura",
+            "x": -885.078,
+            "y": 378.14,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.036,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 205,
+            "type": "Small",
+            "family": "Aura",
+            "x": -853.6,
+            "y": 291.206,
+            "ring": 3,
+            "cost": 5,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.036,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 206,
+            "type": "Notable",
+            "family": "Aura",
+            "x": -990.733,
+            "y": 423.28,
+            "ring": 4,
+            "cost": 42,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.16,
+            "familyScoped": true,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 207,
+            "type": "Small",
+            "family": "Aura",
+            "x": -947.733,
+            "y": 478.394,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "MoveSpeed",
+            "value": 0.019,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 208,
+            "type": "Small",
+            "family": "Aura",
+            "x": -1065.211,
+            "y": 455.1,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "MaxHp",
+            "value": 0.04,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 209,
+            "type": "Small",
+            "family": "Aura",
+            "x": -1033.733,
+            "y": 368.166,
+            "ring": 4,
+            "cost": 8,
+            "maxLevel": 1,
+            "trait": "MoveSpeed",
+            "value": 0.019,
+            "familyScoped": false,
+            "skillId": 0,
+            "needClear": 0
+        },
+        {
+            "id": 210,
+            "type": "Small",
+            "family": "Aura",
+            "x": -97.861,
+            "y": 41.81,
             "ring": 0,
             "cost": 1,
             "maxLevel": 1,
@@ -3059,13 +3164,13 @@
             "needClear": 0
         },
         {
-            "id": 204,
+            "id": 211,
             "type": "Gate",
             "family": "Aura",
-            "x": -919.051,
-            "y": 428.773,
+            "x": -964.878,
+            "y": 378.14,
             "ring": 4,
-            "cost": 15,
+            "cost": 33,
             "maxLevel": 1,
             "trait": "None",
             "value": 0,
@@ -3074,13 +3179,13 @@
             "needClear": 1
         },
         {
-            "id": 205,
+            "id": 212,
             "type": "Small",
             "family": "Aura",
-            "x": -1159.216,
-            "y": 529.86,
+            "x": -1189.053,
+            "y": 508.01,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "MoveSpeed",
             "value": 0.019,
@@ -3089,13 +3194,13 @@
             "needClear": 0
         },
         {
-            "id": 206,
+            "id": 213,
             "type": "Small",
             "family": "Aura",
-            "x": -1283.058,
-            "y": 582.715,
+            "x": -1312.894,
+            "y": 560.92,
             "ring": 4,
-            "cost": 4,
+            "cost": 8,
             "maxLevel": 1,
             "trait": "MoveSpeed",
             "value": 0.019,
@@ -3104,13 +3209,13 @@
             "needClear": 0
         },
         {
-            "id": 207,
+            "id": 214,
             "type": "Keystone",
             "family": "Aura",
-            "x": -1406.899,
-            "y": 635.57,
+            "x": -1436.736,
+            "y": 613.83,
             "ring": 4,
-            "cost": 77,
+            "cost": 167,
             "maxLevel": 1,
             "trait": "MaxHp",
             "value": 0.2,
@@ -3132,6 +3237,10 @@
         ],
         [
             5,
+            6
+        ],
+        [
+            6,
             3
         ],
         [
@@ -3139,8 +3248,8 @@
             3
         ],
         [
-            7,
-            8
+            2,
+            5
         ],
         [
             8,
@@ -3148,31 +3257,51 @@
         ],
         [
             9,
-            7
-        ],
-        [
-            6,
-            7
+            10
         ],
         [
             10,
             11
         ],
         [
-            10,
-            12
+            11,
+            8
         ],
         [
-            10,
-            13
+            7,
+            8
+        ],
+        [
+            7,
+            10
+        ],
+        [
+            13,
+            14
         ],
         [
             14,
             15
         ],
         [
-            14,
+            15,
             16
+        ],
+        [
+            16,
+            13
+        ],
+        [
+            12,
+            13
+        ],
+        [
+            12,
+            15
+        ],
+        [
+            10,
+            18
         ],
         [
             18,
@@ -3184,123 +3313,139 @@
         ],
         [
             20,
-            21
+            10
         ],
         [
             17,
-            20
+            10
+        ],
+        [
+            17,
+            19
+        ],
+        [
+            15,
+            22
         ],
         [
             22,
             23
         ],
         [
-            22,
+            23,
             24
         ],
         [
-            22,
-            25
+            24,
+            15
         ],
         [
-            22,
-            26
+            21,
+            15
+        ],
+        [
+            21,
+            23
+        ],
+        [
+            26,
+            27
         ],
         [
             27,
             28
         ],
         [
-            27,
+            28,
             29
         ],
         [
-            27,
-            23
+            29,
+            26
         ],
         [
-            27,
-            30
+            25,
+            26
         ],
         [
-            1,
+            25,
+            28
+        ],
+        [
+            28,
             31
         ],
         [
             31,
-            4
-        ],
-        [
-            1,
             32
         ],
         [
             32,
-            8
-        ],
-        [
-            7,
-            13
-        ],
-        [
-            11,
             33
         ],
         [
             33,
+            28
+        ],
+        [
+            30,
+            28
+        ],
+        [
+            30,
+            32
+        ],
+        [
+            1,
             34
         ],
         [
             34,
-            14
+            3
         ],
         [
-            11,
+            5,
+            8
+        ],
+        [
+            5,
+            13
+        ],
+        [
+            23,
             35
         ],
         [
             35,
-            18
+            26
         ],
         [
-            19,
+            28,
             36
         ],
         [
-            36,
+            11,
+            14
+        ],
+        [
+            20,
             37
         ],
         [
             37,
-            25
+            22
         ],
         [
-            23,
+            32,
             38
         ],
         [
-            4,
-            9
-        ],
-        [
-            16,
+            38,
             39
         ],
         [
             39,
             40
-        ],
-        [
-            40,
-            41
-        ],
-        [
-            41,
-            35
-        ],
-        [
-            28,
-            42
         ],
         [
             42,
@@ -3311,51 +3456,75 @@
             44
         ],
         [
-            46,
-            47
+            44,
+            45
+        ],
+        [
+            45,
+            42
+        ],
+        [
+            41,
+            42
+        ],
+        [
+            41,
+            44
         ],
         [
             47,
+            45
+        ],
+        [
+            45,
             48
         ],
         [
             48,
-            46
-        ],
-        [
-            45,
-            46
-        ],
-        [
-            50,
-            2
-        ],
-        [
-            2,
-            47
-        ],
-        [
-            47,
-            50
+            49
         ],
         [
             49,
-            50
+            47
+        ],
+        [
+            46,
+            47
+        ],
+        [
+            46,
+            48
+        ],
+        [
+            44,
+            51
         ],
         [
             51,
             52
         ],
         [
-            51,
+            52,
             53
         ],
         [
-            51,
-            46
+            53,
+            44
+        ],
+        [
+            50,
+            44
+        ],
+        [
+            50,
+            52
         ],
         [
             55,
+            53
+        ],
+        [
+            53,
             56
         ],
         [
@@ -3371,6 +3540,14 @@
             55
         ],
         [
+            54,
+            56
+        ],
+        [
+            52,
+            59
+        ],
+        [
             59,
             60
         ],
@@ -3380,35 +3557,71 @@
         ],
         [
             61,
-            62
+            52
         ],
         [
             58,
-            61
+            52
+        ],
+        [
+            58,
+            60
+        ],
+        [
+            56,
+            63
         ],
         [
             63,
             64
         ],
         [
-            63,
+            64,
             65
         ],
         [
-            63,
-            66
+            65,
+            56
         ],
         [
-            63,
+            62,
+            56
+        ],
+        [
+            62,
+            64
+        ],
+        [
+            60,
             67
+        ],
+        [
+            67,
+            68
         ],
         [
             68,
             69
         ],
         [
-            68,
-            70
+            69,
+            60
+        ],
+        [
+            66,
+            60
+        ],
+        [
+            66,
+            68
+        ],
+        [
+            64,
+            71
+        ],
+        [
+            71,
+            72
         ],
         [
             72,
@@ -3416,103 +3629,91 @@
         ],
         [
             73,
-            74
+            64
+        ],
+        [
+            70,
+            64
+        ],
+        [
+            70,
+            72
+        ],
+        [
+            75,
+            76
+        ],
+        [
+            76,
+            77
+        ],
+        [
+            77,
+            78
+        ],
+        [
+            78,
+            75
         ],
         [
             74,
             75
         ],
         [
-            75,
-            72
-        ],
-        [
-            71,
-            72
-        ],
-        [
-            1,
-            76
-        ],
-        [
-            76,
-            47
-        ],
-        [
-            31,
+            74,
             77
         ],
         [
-            77,
-            2
-        ],
-        [
-            50,
-            56
-        ],
-        [
-            52,
-            78
-        ],
-        [
-            78,
-            59
-        ],
-        [
-            60,
+            1,
             79
         ],
         [
             79,
-            66
+            42
         ],
         [
-            60,
+            1,
             80
         ],
         [
             80,
+            47
+        ],
+        [
+            48,
+            55
+        ],
+        [
+            72,
             81
         ],
         [
             81,
-            69
+            75
         ],
         [
-            64,
+            61,
+            63
+        ],
+        [
+            69,
             82
         ],
         [
             82,
+            71
+        ],
+        [
+            77,
             83
         ],
         [
             83,
-            74
-        ],
-        [
-            53,
-            57
-        ],
-        [
-            65,
             84
         ],
         [
             84,
             85
-        ],
-        [
-            85,
-            86
-        ],
-        [
-            86,
-            81
-        ],
-        [
-            72,
-            87
         ],
         [
             87,
@@ -3523,56 +3724,100 @@
             89
         ],
         [
-            91,
-            92
+            89,
+            90
+        ],
+        [
+            90,
+            87
+        ],
+        [
+            86,
+            87
+        ],
+        [
+            86,
+            89
         ],
         [
             92,
+            90
+        ],
+        [
+            90,
             93
         ],
         [
             93,
-            91
+            43
         ],
         [
-            90,
-            91
-        ],
-        [
-            95,
-            48
-        ],
-        [
-            48,
+            43,
             92
         ],
         [
-            92,
+            91,
+            92
+        ],
+        [
+            91,
+            93
+        ],
+        [
+            89,
             95
         ],
         [
-            94,
-            95
+            95,
+            96
         ],
         [
             96,
             97
         ],
         [
-            96,
-            98
+            97,
+            89
         ],
         [
-            96,
-            99
+            94,
+            89
+        ],
+        [
+            94,
+            96
+        ],
+        [
+            99,
+            97
+        ],
+        [
+            97,
+            100
         ],
         [
             100,
             101
         ],
         [
-            100,
-            102
+            101,
+            99
+        ],
+        [
+            98,
+            99
+        ],
+        [
+            98,
+            100
+        ],
+        [
+            96,
+            103
+        ],
+        [
+            103,
+            104
         ],
         [
             104,
@@ -3580,115 +3825,127 @@
         ],
         [
             105,
-            106
+            96
         ],
         [
-            106,
+            102,
+            96
+        ],
+        [
+            102,
+            104
+        ],
+        [
+            100,
             107
         ],
         [
-            103,
-            106
+            107,
+            108
         ],
         [
             108,
             109
         ],
         [
-            108,
-            110
+            109,
+            100
         ],
         [
-            108,
-            111
+            106,
+            100
         ],
         [
-            108,
+            106,
+            108
+        ],
+        [
+            111,
             112
+        ],
+        [
+            112,
+            113
         ],
         [
             113,
             114
         ],
         [
-            113,
-            115
+            114,
+            111
         ],
         [
-            113,
-            109
+            110,
+            111
+        ],
+        [
+            110,
+            113
         ],
         [
             113,
             116
         ],
         [
-            1,
+            116,
             117
         ],
         [
             117,
-            92
-        ],
-        [
-            1,
             118
         ],
         [
             118,
-            48
+            113
         ],
         [
-            91,
-            99
+            115,
+            113
         ],
         [
-            97,
+            115,
+            117
+        ],
+        [
+            1,
             119
         ],
         [
             119,
-            100
+            87
         ],
         [
-            97,
+            79,
+            92
+        ],
+        [
+            93,
+            99
+        ],
+        [
+            104,
+            111
+        ],
+        [
+            113,
             120
         ],
         [
-            120,
-            104
+            105,
+            107
         ],
         [
-            101,
-            102
-        ],
-        [
-            102,
+            117,
             121
         ],
         [
             121,
-            111
-        ],
-        [
-            109,
             122
         ],
         [
-            102,
+            122,
             123
-        ],
-        [
-            123,
-            124
-        ],
-        [
-            124,
-            104
-        ],
-        [
-            114,
-            125
         ],
         [
             125,
@@ -3699,8 +3956,20 @@
             127
         ],
         [
-            129,
-            130
+            127,
+            128
+        ],
+        [
+            128,
+            125
+        ],
+        [
+            124,
+            125
+        ],
+        [
+            124,
+            127
         ],
         [
             130,
@@ -3708,27 +3977,39 @@
         ],
         [
             131,
-            129
-        ],
-        [
-            128,
-            129
-        ],
-        [
-            133,
-            93
-        ],
-        [
-            93,
-            130
-        ],
-        [
-            130,
-            133
+            132
         ],
         [
             132,
             133
+        ],
+        [
+            133,
+            130
+        ],
+        [
+            129,
+            130
+        ],
+        [
+            129,
+            132
+        ],
+        [
+            135,
+            136
+        ],
+        [
+            136,
+            137
+        ],
+        [
+            137,
+            138
+        ],
+        [
+            138,
+            135
         ],
         [
             134,
@@ -3736,19 +4017,15 @@
         ],
         [
             134,
-            136
-        ],
-        [
-            134,
             137
         ],
         [
-            138,
-            139
+            140,
+            141
         ],
         [
-            138,
-            140
+            141,
+            142
         ],
         [
             142,
@@ -3756,26 +4033,42 @@
         ],
         [
             143,
-            144
+            140
         ],
         [
-            144,
+            139,
+            140
+        ],
+        [
+            139,
+            142
+        ],
+        [
+            142,
             145
         ],
         [
             145,
-            142
+            146
         ],
         [
-            141,
-            142
+            146,
+            147
         ],
         [
             147,
-            148
+            142
         ],
         [
-            148,
+            144,
+            142
+        ],
+        [
+            144,
+            146
+        ],
+        [
+            146,
             149
         ],
         [
@@ -3783,16 +4076,20 @@
             150
         ],
         [
-            146,
-            149
-        ],
-        [
-            1,
+            150,
             151
         ],
         [
             151,
-            130
+            146
+        ],
+        [
+            148,
+            146
+        ],
+        [
+            148,
+            150
         ],
         [
             1,
@@ -3800,30 +4097,30 @@
         ],
         [
             152,
-            93
+            125
         ],
         [
-            133,
-            137
+            127,
+            130
         ],
         [
-            135,
-            138
+            127,
+            135
         ],
         [
-            139,
-            144
+            132,
+            140
         ],
         [
-            142,
+            146,
             153
         ],
         [
-            153,
-            147
+            133,
+            136
         ],
         [
-            148,
+            150,
             154
         ],
         [
@@ -3836,14 +4133,18 @@
         ],
         [
             158,
-            131
-        ],
-        [
-            131,
             159
         ],
         [
             159,
+            160
+        ],
+        [
+            160,
+            161
+        ],
+        [
+            161,
             158
         ],
         [
@@ -3851,115 +4152,143 @@
             158
         ],
         [
-            161,
-            162
-        ],
-        [
-            162,
-            163
+            157,
+            160
         ],
         [
             160,
-            162
+            163
+        ],
+        [
+            163,
+            164
         ],
         [
             164,
             165
         ],
         [
-            164,
-            166
+            165,
+            160
         ],
         [
-            164,
-            162
+            162,
+            160
+        ],
+        [
+            162,
+            164
         ],
         [
             164,
             167
         ],
         [
+            167,
+            168
+        ],
+        [
             168,
             169
         ],
         [
-            168,
-            170
+            169,
+            164
         ],
         [
-            168,
-            165
+            166,
+            164
+        ],
+        [
+            166,
+            168
         ],
         [
             168,
             171
         ],
         [
-            172,
-            173
+            171,
+            172
         ],
         [
             172,
-            174
-        ],
-        [
-            1,
-            175
-        ],
-        [
-            175,
-            131
-        ],
-        [
-            158,
-            161
-        ],
-        [
-            169,
-            176
-        ],
-        [
-            176,
             173
         ],
         [
             173,
+            168
+        ],
+        [
+            170,
+            168
+        ],
+        [
+            170,
+            172
+        ],
+        [
+            172,
+            175
+        ],
+        [
+            175,
+            176
+        ],
+        [
+            176,
             177
         ],
         [
             177,
+            172
+        ],
+        [
+            174,
+            172
+        ],
+        [
+            174,
+            176
+        ],
+        [
+            1,
             178
         ],
         [
             178,
+            158
+        ],
+        [
+            172,
             179
         ],
         [
-            181,
-            182
-        ],
-        [
-            182,
-            8
-        ],
-        [
-            8,
-            181
+            176,
+            180
         ],
         [
             180,
             181
         ],
         [
-            184,
-            159
-        ],
-        [
-            159,
+            181,
             182
         ],
         [
-            182,
+            184,
+            185
+        ],
+        [
+            185,
+            186
+        ],
+        [
+            186,
+            187
+        ],
+        [
+            187,
             184
         ],
         [
@@ -3967,16 +4296,24 @@
             184
         ],
         [
-            185,
+            183,
             186
         ],
         [
-            185,
-            187
+            189,
+            190
         ],
         [
-            185,
-            181
+            190,
+            191
+        ],
+        [
+            191,
+            192
+        ],
+        [
+            192,
+            189
         ],
         [
             188,
@@ -3984,31 +4321,31 @@
         ],
         [
             188,
-            190
+            191
+        ],
+        [
+            194,
+            192
         ],
         [
             192,
-            193
+            195
+        ],
+        [
+            195,
+            196
+        ],
+        [
+            196,
+            194
         ],
         [
             193,
             194
         ],
         [
-            194,
+            193,
             195
-        ],
-        [
-            195,
-            192
-        ],
-        [
-            191,
-            192
-        ],
-        [
-            197,
-            198
         ],
         [
             198,
@@ -4019,56 +4356,104 @@
             200
         ],
         [
-            196,
-            199
-        ],
-        [
-            1,
+            200,
             201
         ],
         [
             201,
-            202
+            198
         ],
         [
-            202,
-            182
+            197,
+            198
         ],
         [
-            1,
+            197,
+            200
+        ],
+        [
+            200,
             203
         ],
         [
             203,
-            159
-        ],
-        [
-            186,
-            188
-        ],
-        [
-            189,
-            194
-        ],
-        [
-            192,
             204
         ],
         [
             204,
-            197
-        ],
-        [
-            198,
             205
         ],
         [
             205,
-            206
+            200
+        ],
+        [
+            202,
+            200
+        ],
+        [
+            202,
+            204
+        ],
+        [
+            204,
+            207
+        ],
+        [
+            207,
+            208
+        ],
+        [
+            208,
+            209
+        ],
+        [
+            209,
+            204
         ],
         [
             206,
-            207
+            204
+        ],
+        [
+            206,
+            208
+        ],
+        [
+            1,
+            210
+        ],
+        [
+            210,
+            184
+        ],
+        [
+            186,
+            189
+        ],
+        [
+            186,
+            194
+        ],
+        [
+            191,
+            198
+        ],
+        [
+            204,
+            211
+        ],
+        [
+            208,
+            212
+        ],
+        [
+            212,
+            213
+        ],
+        [
+            213,
+            214
         ]
     ]
 }

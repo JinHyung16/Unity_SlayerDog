@@ -48,7 +48,8 @@ namespace Jinhyeong_UI.Lobby
             RectTransform.sizeDelta = new Vector2(size, size);
             RectTransform.anchoredPosition = new Vector2(node.X, node.Y);
 
-            SetIcon(node);
+            SetShape(node.Type);
+            SetIcon(node, size);
             Paint(node, familyColor);
 
             if (_button != null)
@@ -57,17 +58,42 @@ namespace Jinhyeong_UI.Lobby
             }
         }
 
-        private void SetIcon(ConstellationNode node)
+        public static Sprite IconOf(ConstellationNode node)
+        {
+            if (node.Type == EConstellationNodeType.Skill && node.SkillId != 0)
+            {
+                return UISkin.SkillIcon(node.SkillId);
+            }
+            if (node.Type == EConstellationNodeType.Core)
+            {
+                return UISkin.Get(UISkin.NodeCoreIcon);
+            }
+            if (node.Type == EConstellationNodeType.Gate)
+            {
+                return UISkin.Get(UISkin.NodeGateIcon);
+            }
+            return UISkin.TraitIcon(node.Trait);
+        }
+
+        private void SetShape(EConstellationNodeType type)
+        {
+            string shape = ConstellationPalette.ShapeOf(type);
+            UISkin.ApplySimple(_frame, shape);
+            UISkin.ApplySimple(_bg, shape + UISkin.NodeBgSuffix);
+        }
+
+        private void SetIcon(ConstellationNode node, float size)
         {
             if (_icon == null)
             {
                 return;
             }
 
-            Sprite sprite = node.Type == EConstellationNodeType.Skill && node.SkillId != 0
-                ? UISkin.SkillIcon(node.SkillId)
-                : null;
+            Sprite sprite = IconOf(node);
 
+            float inset = size * ConstellationPalette.IconInsetRatio;
+            _icon.rectTransform.offsetMin = new Vector2(inset, inset);
+            _icon.rectTransform.offsetMax = new Vector2(-inset, -inset);
             _icon.sprite = sprite;
             _icon.enabled = sprite != null;
         }

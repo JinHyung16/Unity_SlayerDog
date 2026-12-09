@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 using Jinhyeong_Common;
 using Jinhyeong_Constellation;
 using Jinhyeong_UI.Framework;
@@ -13,7 +14,9 @@ namespace Jinhyeong_UI.Lobby
         public static readonly PrefabAuto<LobbySkillPanel> PrefabAuto = new PrefabAuto<LobbySkillPanel>(PrefabPath);
         public const string PrefabPath = "UI/Lobby/SkillPanel";
 
-        private const float TipGap = 10f;
+        private const float TipMargin = 18f;
+        private const string VignetteName = "Vignette";
+        private const string VignetteSprite = "ui_tree_vignette";
 
         [SerializeField] private TMP_Text _hint;
         [SerializeField] private RectTransform _content;
@@ -30,6 +33,7 @@ namespace Jinhyeong_UI.Lobby
         private readonly List<int> _path = new List<int>(24);
         private Dictionary<int, Color> _familyColor;
 
+        private Image _tipIcon;
         private int _selected;
 
         protected override void Opening()
@@ -46,6 +50,11 @@ namespace Jinhyeong_UI.Lobby
                 _view.OnZoomBandChanged += HandleZoomChanged;
             }
 
+            ApplyBackdrop();
+            if (_view != null)
+            {
+                _view.SetBounds(ConstellationManager.Graph.Extent);
+            }
             BuildNodes();
 
             if (_edges != null)
@@ -62,12 +71,68 @@ namespace Jinhyeong_UI.Lobby
             RefreshHint();
         }
 
-        // 처음 열 때는 전체가 아니라 코어 주변(링 0~2)을 화면에 채운다 — 전체를 맞추면 노드가 점이 되고 이름이 안 뜬다 (10-04 사용자 UX 지적).
+        private void ApplyBackdrop()
+        {
+            if (_view == null || _view.TryGetComponent(out Image back) == false)
+            {
+                return;
+            }
+            UISkin.ApplySimple(back, UISkin.TreeBackdrop);
+            back.color = Color.white;
+
+            // 화면 가장자리에서 노드가 반쯤 잘려 보이지 않게 어둡게 흐린다
+            if (_view.transform.Find(VignetteName) == null)
+            {
+                GameObject go = new GameObject(VignetteName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                go.transform.SetParent(_view.transform, false);
+                RectTransform rt = (RectTransform)go.transform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+                Image img = go.GetComponent<Image>();
+                img.raycastTarget = false;
+                UISkin.ApplySimple(img, VignetteSprite);
+            }
+
+            // 어둡게 흐림은 노드 위, 금색 틀 테두리는 그 위
+            Transform frame = _view.transform.Find("Outline");
+            if (frame != null)
+            {
+                frame.SetAsLastSibling();
+            }
+        }
+
+        private void SetTipIcon(ConstellationNode node)
+        {
+            if (_tooltip == null)
+            {
+                return;
+            }
+            if (_tipIcon == null)
+            {
+                GameObject go = new GameObject("TipIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                go.transform.SetParent(_tooltip, false);
+                RectTransform rt = (RectTransform)go.transform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+                rt.pivot = new Vector2(0f, 1f);
+                rt.sizeDelta = new Vector2(72f, 72f);
+                rt.anchoredPosition = new Vector2(16f, -16f);
+                _tipIcon = go.GetComponent<Image>();
+                _tipIcon.raycastTarget = false;
+                _tipIcon.preserveAspect = true;
+            }
+            Sprite sprite = ConstellationNodeComponent.IconOf(node);
+            _tipIcon.sprite = sprite;
+            _tipIcon.enabled = sprite != null;
+        }
+
+        // 처음 열 때는 전체가 아니라 코어 주변(링 0~1)을 화면에 채운다 — 전체를 맞추면 노드가 점이 되고 이름이 안 뜬다 (10-04 사용자 UX 지적).
         // 휠로 줄이면 전체가 보인다
         private static Vector2 OpeningExtent()
         {
             float[] ring = Jinhyeong_Common.CommonConfig.Constellation.RingRadius;
-            float r = ring[Mathf.Min(2, ring.Length - 1)];
+            float r = ring[Mathf.Min(1, ring.Length - 1)];
             Vector2 full = ConstellationManager.Graph.Extent;
             return new Vector2(Mathf.Min(full.x, r * 2f), Mathf.Min(full.y, r * 2f * Jinhyeong_Common.CommonConfig.Constellation.AspectY));
         }
@@ -228,6 +293,7 @@ namespace Jinhyeong_UI.Lobby
                 SetTip(node.DisplayName, node.Description, tail, afford == false);
             }
 
+            SetTipIcon(node);
             ShowTooltip(true);
             PlaceTooltip();
             RepaintAll();
@@ -258,6 +324,7 @@ namespace Jinhyeong_UI.Lobby
             }
         }
 
+        // 노드 옆이 아니라 트리 화면 오른쪽 아래에 고정한다 — 화면 밖 노드를 골라도 프레임 밖으로 안 삐져나온다
         private void PlaceTooltip()
         {
             if (_tooltip == null || _view == null || _tooltip.gameObject.activeSelf == false)
@@ -265,31 +332,20 @@ namespace Jinhyeong_UI.Lobby
                 return;
             }
 
-            ConstellationNode node = ConstellationManager.Graph.Get(_selected);
             RectTransform area = _tooltip.parent as RectTransform;
             RectTransform viewRt = _view.transform as RectTransform;
-            if (node == null || area == null || viewRt == null)
+            if (area == null || viewRt == null)
             {
                 return;
             }
 
-            Vector2 inView = _view.GraphToLocal(new Vector2(node.X, node.Y));
-            Vector3 world = viewRt.TransformPoint(inView);
-            Vector2 local = area.InverseTransformPoint(world);
+            Vector3[] corners = new Vector3[4];
+            viewRt.GetWorldCorners(corners);
+            Vector2 bottomRight = area.InverseTransformPoint(corners[3]);
 
-            float half = ConstellationPalette.SizeOf(node.Type) * 0.5f * _view.Zoom;
-            Vector2 tipSize = _tooltip.rect.size;
-
-            float y = local.y + half + TipGap;
-            _tooltip.pivot = new Vector2(0.5f, 0f);
-            if (y + tipSize.y > area.rect.height * 0.5f)
-            {
-                y = local.y - half - TipGap;
-                _tooltip.pivot = new Vector2(0.5f, 1f);
-            }
-
-            float limit = Mathf.Max(0f, area.rect.width * 0.5f - tipSize.x * 0.5f - 8f);
-            _tooltip.anchoredPosition = new Vector2(Mathf.Clamp(local.x, -limit, limit), y);
+            _tooltip.anchorMin = _tooltip.anchorMax = new Vector2(0.5f, 0.5f);
+            _tooltip.pivot = new Vector2(1f, 0f);
+            _tooltip.anchoredPosition = new Vector2(bottomRight.x - TipMargin, bottomRight.y + TipMargin);
         }
 
         void ConstellationNodeComponent.IListener.OnClickStarNode(int nodeId)

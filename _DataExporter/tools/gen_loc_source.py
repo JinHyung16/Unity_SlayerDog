@@ -11,7 +11,8 @@
 import io, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+# 저장소 루트 = 이 파일의 두 단계 위 (_DataExporter/tools). 경로를 박아 두면 폴더 이름이 바뀔 때 끊긴다
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SCRIPTS = os.path.join(ROOT, r"Assets\Scripts")
 OUT = os.path.join(ROOT, r"Assets\Resources\GameData")
 GRAPH = os.path.join(OUT, "ConstellationGraph.json")

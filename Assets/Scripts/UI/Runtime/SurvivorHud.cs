@@ -254,7 +254,7 @@ namespace Jinhyeong_UI
             fillImage = fillRt.gameObject.AddComponent<Image>();
             fillImage.color = fill;
             fillImage.raycastTarget = false;
-            Jinhyeong_UI.Framework.UISkin.ApplySliced(fillImage, Jinhyeong_UI.Framework.UISkin.BarBg, BarCorner);
+            Jinhyeong_UI.Framework.UISkin.ApplySimple(fillImage, Jinhyeong_UI.Framework.UISkin.BarFill);
             fillImage.type = Image.Type.Filled;
             fillImage.fillMethod = Image.FillMethod.Horizontal;
 
@@ -315,7 +315,7 @@ namespace Jinhyeong_UI
             hpBg.anchorMax = new Vector2(0.5f, 0f);
             hpBg.pivot = new Vector2(0.5f, 0f);
             hpBg.sizeDelta = new Vector2(440f, 24f);
-            hpBg.anchoredPosition = new Vector2(14f, 58f);
+            hpBg.anchoredPosition = new Vector2(14f, 100f);
             MakeBar(hpBg, HpColor, out _hpFill);
             _hpFill.fillAmount = 1f;
             _hpText = MakeText(hpBg, "HpText", "", 15f, TextAlignmentOptions.Center);
@@ -349,41 +349,59 @@ namespace Jinhyeong_UI
             strip.anchorMin = new Vector2(0f, 0f);
             strip.anchorMax = new Vector2(1f, 0f);
             strip.pivot = new Vector2(0.5f, 0f);
-            strip.sizeDelta = new Vector2(-36f, 40f);
+            strip.sizeDelta = new Vector2(-36f, 82f);
             strip.anchoredPosition = new Vector2(0f, 8f);
 
-            Image bg = strip.gameObject.AddComponent<Image>();
-            bg.color = BarBack;
-            Jinhyeong_UI.Framework.UISkin.ApplySliced(bg, Jinhyeong_UI.Framework.UISkin.CardBg, Jinhyeong_UI.Framework.UIBuild.CardCorner);
-            bg.raycastTarget = false;
-
-            const float slotW = 190f;
+            // 칸: 위는 테두리 두른 아이콘, 아래는 이름
+            const float slotW = 104f;
+            const float boxSize = 64f;
+            float inset = boxSize * Jinhyeong_UI.Lobby.ConstellationPalette.IconInsetRatio;
             for (int i = 0; i < PartLoadout.SlotCount; i++)
             {
                 RectTransform slot = MakeRect("Slot" + i, strip);
-                slot.anchorMin = slot.anchorMax = new Vector2(0.5f, 0.5f);
-                slot.sizeDelta = new Vector2(slotW - 8f, 34f);
+                slot.anchorMin = slot.anchorMax = new Vector2(0.5f, 0f);
+                slot.pivot = new Vector2(0.5f, 0f);
+                slot.sizeDelta = new Vector2(slotW, 82f);
                 slot.anchoredPosition = new Vector2((i - (PartLoadout.SlotCount - 1) * 0.5f) * slotW, 0f);
 
-                RectTransform ic = MakeRect("Icon", slot);
-                ic.anchorMin = ic.anchorMax = new Vector2(0f, 0.5f);
-                ic.pivot = new Vector2(0f, 0.5f);
-                ic.sizeDelta = new Vector2(30f, 30f);
-                ic.anchoredPosition = new Vector2(2f, 0f);
+                RectTransform box = MakeRect("Box", slot);
+                box.anchorMin = box.anchorMax = new Vector2(0.5f, 1f);
+                box.pivot = new Vector2(0.5f, 1f);
+                box.sizeDelta = new Vector2(boxSize, boxSize);
+                box.anchoredPosition = Vector2.zero;
+                Image bg = box.gameObject.AddComponent<Image>();
+                bg.color = BarBack;
+                bg.raycastTarget = false;
+                Jinhyeong_UI.Framework.UISkin.ApplySimple(bg, Jinhyeong_UI.Framework.UISkin.NodeSquare + Jinhyeong_UI.Framework.UISkin.NodeBgSuffix);
+
+                RectTransform ic = MakeRect("Icon", box);
+                Stretch(ic);
+                ic.offsetMin = new Vector2(inset, inset);
+                ic.offsetMax = new Vector2(-inset, -inset);
                 _slotIcon[i] = ic.gameObject.AddComponent<Image>();
                 _slotIcon[i].raycastTarget = false;
                 _slotIcon[i].preserveAspect = true;
+                _slotIcon[i].enabled = false;
 
-                TMP_Text name = MakeText(slot, "Name", "", 15f, TextAlignmentOptions.Left);
+                RectTransform fr = MakeRect("Frame", box);
+                Stretch(fr);
+                Image frame = fr.gameObject.AddComponent<Image>();
+                frame.color = Jinhyeong_UI.Lobby.ConstellationPalette.FrameOwned;
+                frame.raycastTarget = false;
+                Jinhyeong_UI.Framework.UISkin.ApplySimple(frame, Jinhyeong_UI.Framework.UISkin.NodeSquare);
+
+                TMP_Text name = MakeText(slot, "Name", "", 14f, TextAlignmentOptions.Center);
+                Ink(name, 0.22f);
                 name.enableAutoSizing = true;
-                name.fontSizeMin = 11f;
-                name.fontSizeMax = 15f;
+                name.fontSizeMin = 10f;
+                name.fontSizeMax = 14f;
                 name.enableWordWrapping = false;
                 RectTransform nr = name.rectTransform;
                 nr.anchorMin = new Vector2(0f, 0f);
-                nr.anchorMax = new Vector2(1f, 1f);
-                nr.offsetMin = new Vector2(38f, 0f);
-                nr.offsetMax = new Vector2(-2f, 0f);
+                nr.anchorMax = new Vector2(1f, 0f);
+                nr.pivot = new Vector2(0.5f, 0f);
+                nr.sizeDelta = new Vector2(-4f, 18f);
+                nr.anchoredPosition = Vector2.zero;
                 _slotName[i] = name;
             }
             _partsText = _slotName[0];
@@ -391,7 +409,6 @@ namespace Jinhyeong_UI
 
         private readonly Image[] _slotIcon = new Image[PartLoadout.SlotCount];
         private readonly TMP_Text[] _slotName = new TMP_Text[PartLoadout.SlotCount];
-        private static readonly Color SlotEmpty = new Color(1f, 1f, 1f, 0.18f);
 
         // ── 레벨업 3택1 ─────────────────────────────────────────────────
         // 레벨업하면 멈추고 카드 3장 중 하나를 고르세요 (클릭 · 1/2/3). 한 번에 여러 레벨이 오르면 차례로 연다
@@ -586,7 +603,7 @@ namespace Jinhyeong_UI
             }
             _cardIcon[i].sprite = icon;
             _cardIcon[i].enabled = icon != null;
-            _cardIcon[i].color = accent;
+            _cardIcon[i].color = Color.white;
             _cardKind[i].color = KindColor(c.Kind);
             _cardFrame[i].color = accent;
         }
@@ -793,8 +810,8 @@ namespace Jinhyeong_UI
             {
                 bool has = i < eq.Count && eq[i] != null;
                 Sprite icon = has ? Jinhyeong_UI.Framework.UISkin.SkillIcon(eq[i].SkillId) : null;
-                _slotIcon[i].sprite = icon != null ? icon : Jinhyeong_UI.Framework.UISkin.Get(Jinhyeong_UI.Framework.UISkin.Heart);
-                _slotIcon[i].color = has ? FamilyAccent(eq[i].Data.Family) : SlotEmpty;
+                _slotIcon[i].sprite = icon;
+                _slotIcon[i].enabled = icon != null;
                 _slotName[i].text = has ? eq[i].DisplayName : string.Empty;
                 _slotName[i].color = Jinhyeong_UI.Framework.UIBuild.ColorSubHead;
             }
@@ -897,6 +914,10 @@ namespace Jinhyeong_UI
 
             if (cleared)
                 _resultText.text = BossClearTitle() + System.Environment.NewLine + _resultText.text;
+            else if (wave != null)
+                // 어디까지 갔는지 — 다음 판의 목표가 된다
+                _resultText.text = Loc.F("Hud_ResultRound", "도달 라운드  {0} / {1}", wave.CurrentRound, Jinhyeong_SkillSystem.RoundRegistry.LastRound)
+                    + System.Environment.NewLine + _resultText.text;
 
             _resultText.text += System.Environment.NewLine + System.Environment.NewLine
                 + "<color=#FFD45A>" + Loc.F("Hud_ResultReward", "사료 +{0}  ·  슈퍼 DNA +{1}", SaveData.LastKibble, SaveData.LastDna) + "</color>";

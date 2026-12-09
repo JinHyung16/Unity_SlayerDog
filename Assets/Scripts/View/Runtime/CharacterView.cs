@@ -1,6 +1,7 @@
 using UnityEngine;
 using Jinhyeong_Common;
 using Jinhyeong_Character;
+using Jinhyeong_SkillSystem;
 
 namespace Jinhyeong_View
 {
@@ -39,6 +40,15 @@ namespace Jinhyeong_View
 
         private bool _walking;
         private float _flashUntil;
+        private Damageable _damageable;
+        private MaterialPropertyBlock _mpb;
+        private static readonly int FlashId = Shader.PropertyToID("_Flash");
+
+        // 피격 찌그러짐. 그림 배율(Enemy.SetArtScale)을 덮지 않게 시작할 때의 배율을 쉼 배율로 잡는다
+        // shortcut: 찌그러지는 0.14초 사이에 그림 배율이 바뀌면 끝날 때 옛 배율로 돌아간다. 보스 지정이 피격 뒤로 옮겨 가면 Enemy 가 배율을 이쪽에 넘기게 바꾼다
+        private bool _squashing;
+        private float _squashStart;
+        private Vector3 _restScale;
         private Color _baseColor = Color.white;
         private EViewDir _dir = EViewDir.Down;
         private bool _dirDirty = true;
@@ -55,10 +65,16 @@ namespace Jinhyeong_View
                 _animator = _renderer.GetComponent<SpriteAnimator>();
             if (_renderer != null)
                 _baseColor = _renderer.color;
+            _damageable = GetComponent<Damageable>();
         }
 
         protected override void OnEnabled()
         {
+            if (_damageable != null)
+            {
+                _damageable.OnDamaged -= HandleDamaged;
+                _damageable.OnDamaged += HandleDamaged;
+            }
             _walking = false;
             _dir = EViewDir.Down;
             _dirDirty = true;
@@ -106,11 +122,72 @@ namespace Jinhyeong_View
             PlayIdle();
         }
 
+        protected override void OnDisabled()
+        {
+            if (_damageable != null)
+                _damageable.OnDamaged -= HandleDamaged;
+            // 피격 중에 죽어 풀로 돌아가도 다음 출현은 제 모양 · 제 색으로
+            if (_flashUntil > 0f)
+            {
+                _flashUntil = 0f;
+                SetFlash(0f);
+            }
+            EndSquash();
+        }
+
+        private void HandleDamaged(Damageable d, float amount, bool crit)
+        {
+            Flash();
+            Squash();
+        }
+
         public void Flash()
         {
             _flashUntil = Time.time + _flashTime;
+            SetFlash(1f);
+        }
+
+        // 흰 번쩍임은 HitSprite 셰이더의 _Flash. 블록을 읽어 쓴다 — Enemy 가 넣은 색(_Color)을 지우지 않게
+        private void SetFlash(float value)
+        {
+            if (_renderer == null)
+                return;
+            if (_mpb == null)
+                _mpb = new MaterialPropertyBlock();
+            _renderer.GetPropertyBlock(_mpb);
+            _mpb.SetFloat(FlashId, value);
+            _renderer.SetPropertyBlock(_mpb);
+        }
+
+        private void Squash()
+        {
+            if (_renderer == null)
+                return;
+            if (_squashing == false)
+                _restScale = _renderer.transform.localScale;
+            _squashing = true;
+            _squashStart = Time.time;
+        }
+
+        private void TickSquash()
+        {
+            float k = (Time.time - _squashStart) / CommonConfig.Combat.SquashTime;
+            if (k >= 1f)
+            {
+                EndSquash();
+                return;
+            }
+            Vector3 s = Vector3.LerpUnclamped(CommonConfig.Combat.SquashScale, Vector3.one, Ease.OutBack(k));
+            _renderer.transform.localScale = Vector3.Scale(_restScale, s);
+        }
+
+        private void EndSquash()
+        {
+            if (_squashing == false)
+                return;
+            _squashing = false;
             if (_renderer != null)
-                _renderer.color = Color.white;
+                _renderer.transform.localScale = _restScale;
         }
 
         private void Update()
@@ -118,9 +195,10 @@ namespace Jinhyeong_View
             if (_flashUntil > 0f && Time.time >= _flashUntil)
             {
                 _flashUntil = 0f;
-                if (_renderer != null)
-                    _renderer.color = _baseColor;
+                SetFlash(0f);
             }
+            if (_squashing)
+                TickSquash();
 
             if (_motor == null)
                 return;

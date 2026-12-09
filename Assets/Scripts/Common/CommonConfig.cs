@@ -108,6 +108,28 @@ namespace Jinhyeong_Common
 
             public const float DamageTextLife = 0.6f;
             public const float DamageTextRise = 1.2f;
+            // 숫자 팝: 처음 PopTime 동안 PopScale 배에서 제자리로 튕겨 들어온다. 치명타는 더 크고 주황
+            public const float DamageTextPopTime = 0.12f;
+            public const float DamageTextPopScale = 1.5f;
+            public const float CritTextScale = 1.4f;
+
+            // 치명타 기본 배율. 파츠 CritDamage(+%p)가 여기에 더해진다. 기본 확률은 0 — 파츠 CritChance 로만 생긴다
+            public const float CritMultiplier = 1.5f;
+
+            // 히트스톱 — 큰 사건에만. 연타마다 걸면 끊겨 보인다 (game-feel 등급표: 중 0.04~0.06 · 대 0.10~0.15)
+            public const float HitStopTimeScale = 0.05f;
+            public const float HitStopHurt = 0.05f;
+            public const float HitStopBossDeath = 0.14f;
+
+            // 피격 찌그러짐: 가로로 퍼졌다가 살짝 넘치며 제자리
+            public const float SquashTime = 0.14f;
+            public static readonly Vector3 SquashScale = new Vector3(1.25f, 0.8f, 1f);
+
+            public const float EliteDeathShake = 0.3f;
+
+            // 죽음 애니: 프레임당 시간, 마지막 장을 붙들고 사라지는 시간
+            public const float DeathFrameTime = 0.12f;
+            public const float DeathFadeTime = 0.4f;
         }
 
         public static class Run
@@ -145,8 +167,7 @@ namespace Jinhyeong_Common
 
             public const float SegmentLength = 120f;
 
-            public const int InnerLeafCount = 3;
-            public const int OuterLeafCount = 4;
+            public const int LeafCount = 4;
 
             public const int CostSmall = 1;
             public const int CostLevel = 2;
@@ -164,8 +185,6 @@ namespace Jinhyeong_Common
 
             public const float LevelChance = 0.55f;
             public const int LevelNodeMax = 24;
-
-            public const float NeighborLinkChance = 0.75f;
 
             public const float ValueRingGain = 0.15f;
 

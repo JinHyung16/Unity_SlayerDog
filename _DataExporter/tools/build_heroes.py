@@ -17,7 +17,7 @@ import os, sys
 from pixkit import *
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = r"C:\jinhyeong_project\Unity_SkillSystem_Module"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DST = os.path.join(ROOT, "Assets", "_Art", "Sprites")
 LOBBY = os.path.join(ROOT, "Assets", "Resources", "Lobby")
 PREVIEW_DIR = os.path.join(ROOT, "_DataExporter", "preview")
@@ -679,6 +679,8 @@ HEROES = {
 
 WALK = [(-1.0, 0), (-0.4, -1), (1.0, 0), (0.4, -1)]
 VIEWS = (("down", ""), ("up", "up"), ("side", "side"))
+# 주인공 그림은 build_dot_heroes.py 가 낸다 — 여기서 덮어쓰지 않는다
+HAND_DRAWN = ("shiba", "jindo", "akita", "chow", "pug", "shepherd", "poodle", "husky", "beagle", "dachshund")
 
 
 
@@ -709,19 +711,20 @@ def main():
     n = 0
     for r, key in enumerate(keys):
         c = HEROES[key]
+        save = not preview_only and key not in HAND_DRAWN
         for vi, (view, suffix) in enumerate(VIEWS):
             img = draw(c, view, 0, 0)
             sheet.alpha_composite(big(img, UP), (0, (r * 3 + vi) * T))
-            if not preview_only:
+            if save:
                 big(img, UP).save(os.path.join(DST, "dog_%s_idle%s.png" % (key, suffix)))
             n += 1
             for i, (ph, b) in enumerate(WALK):
                 img = draw(c, view, ph, b)
                 sheet.alpha_composite(big(img, UP), ((i + 1) * T, (r * 3 + vi) * T))
-                if not preview_only:
+                if save:
                     big(img, UP).save(os.path.join(DST, "dog_%s_walk%s%d.png" % (key, suffix, i)))
                 n += 1
-        if not preview_only:
+        if save:
             portrait(c).save(os.path.join(LOBBY, "portrait_%s.png" % key))
 
     # 정면 대기 라인업 (원본 배율 · ×4) — 사람 확인용

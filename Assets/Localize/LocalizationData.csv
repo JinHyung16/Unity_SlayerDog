@@ -116,3 +116,5 @@ Hud_Boss,보스,Boss,신규
 Hud_ResultNewHero,{0} 합류!,{0} joins the pack!,신규
 Hud_ResultNewMap,새 맵 열림 — {0},New map unlocked — {0},신규
 Hud_ResultReward,사료 +{0}  ·  슈퍼 DNA +{1},Kibble +{0}  ·  Super DNA +{1},신규
+Hud_ResultRound,도달 라운드  {0} / {1},Round reached  {0} / {1},신규
+Settings_Shake,화면 흔들림: {0},Screen shake: {0},신규
