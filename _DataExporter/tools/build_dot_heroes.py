@@ -329,6 +329,8 @@ def main():
                 p.save(os.path.join(PREVIEW, "portrait_%s.png" % key))
                 if apply:
                     p.save(os.path.join(LOBBY, "portrait_%s.png" % key))
+                    # 시작 탭의 전신 — 대기 그림을 그대로 ×3 (자른 상자는 열 영웅 공통이라 키 비례가 유지된다)
+                    idle.crop((4, 8, 252, 256)).resize((744, 744), Image.NEAREST).save(os.path.join(LOBBY, "full_%s.png" % key))
         print(key, flush=True)
     sheet.save(os.path.join(PREVIEW, "lineup.png"))
 

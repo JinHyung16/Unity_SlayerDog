@@ -5,8 +5,8 @@
 # - 바닥 타일 한 장 = 셀 하나 = 2 유닛. 64 도트를 ×4 확대 256px, PPU 128 (build_meta 배율 표 4)
 # - 바닥은 이어 붙는다: 무늬는 64 주기로 맞추고 점 장식은 가장자리를 넘으면 반대편으로 감는다
 # - 바닥 대비는 낮게, 외곽선 없음. 캐릭터 · 적이 외곽선으로 서고 바닥은 뒤로 물러난다
-# - 위험 색(레드오렌지)은 바닥에 넓게 쓰지 않는다. 소품은 캐릭터와 같은 도트 엔진(pixkit) — 외곽선 · 3단 명암
-# - 소품은 빌보드로 선다(TilemapStreamer). 바닥선 y 61
+# - 위험 색(레드오렌지)은 바닥에 넓게 쓰지 않는다. 바닥 색은 아래 THEMES, 결만 원화에서 가져온다
+# - 소품은 빌보드로 선다(TilemapStreamer). 원화는 comfy_dot_ui.py 의 prop_* · ground_*
 # - 맵마다 Assets/_Art/Stage/<key>/ 에 tile_stage_1~4 · deco_* 를 쓴다. Art2DBuilder 가 폴더마다 바닥 프리팹
 #   obj_ground_<key> 를 굽고, Tables/map 의 groundKey 가 그 주소를 가리킨다 (key 는 gen_slayer.js MAPS 와 같다)
 # - 하위 폴더도 ×4 배율이라 build_meta 배율 표(_art_scale.json)에 폴더마다 적는다
@@ -16,6 +16,17 @@
 from PIL import Image, ImageDraw
 import os, sys, json, random, math
 from pixkit import *
+import numpy as np
+from build_dot_ui import raw, lifted, PICK
+
+# 채택한 원화 (seed, 번호) — comfy_dot_ui.py gen
+for _k, _v in dict(sakura=2, stone_lantern=(200, 2), snow_rock=2, target=2, palace_wall=2, pine=1, red_lantern=(200, 1),
+                   blue_lantern=2, chimney=1, bamboo=(200, 1), temple_bell=1, stupa=1, talisman_post=(200, 1), peach_tree=1,
+                   float_rock=2, banner=(200, 2), fountain=2, barrel=2, bookshelf=1, crystal=(200, 2), candelabra=1,
+                   runestone=1, ice_spike=(200, 2), snow_pine=2, mushroom=1, stump=2, vine_bush=(200, 2), cannon=2,
+                   crate=2).items():
+    PICK["prop_" + _k] = _v if isinstance(_v, tuple) else (100, _v)
+CROP = {"stone_lantern": (0.45, 0.0, 0.9, 1.0)}     # 한 장에 여럿 그려진 원화에서 쓸 칸 (가로 · 세로 비율)
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -110,293 +121,73 @@ def floor_pattern(d, t, variant, rnd):
 TILE_VARIANTS = 8
 
 
+def ground_tex(key, n):
+    """ComfyUI 바닥 원화의 n 번째 조각 → 64×64 명암. 마주 보는 가장자리가 이어지게 디더로 겹친다."""
+    PICK["ground_" + key] = (200, 1)
+    g = np.asarray(raw("ground_" + key).convert("L"), np.float32)
+    if key == "skull_deck":
+        g = g.T                                    # 널빤지는 세로결
+    x, y = ((0, 0), (512, 0), (0, 512), (512, 512), (256, 256), (256, 0), (0, 256), (256, 512))[n]
+    t = np.asarray(Image.fromarray(g[y:y + 512, x:x + 512].astype(np.uint8)).resize((64, 64), Image.BOX), np.float32)
+    yy, xx = np.mgrid[0:64, 0:64]
+    edge = np.minimum.reduce([xx, yy, 63 - xx, 63 - yy]) / 14.0        # 0 = 가장자리
+    bayer = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16
+    return np.where(edge > np.tile(bayer, (16, 16)), t, np.roll(t, (32, 32), (0, 1)))
+
+
 def tile(t, variant):
     rnd = random.Random(variant * 31 + sum(map(ord, t["key"])))
-    im = Image.new("RGB", (W, H), t["floor"] if variant not in (3, 7) else t.get("floor3", t["floor"]))
-    d = ImageDraw.Draw(im)
-    # 결: 큰 얼룩 패치 몇 개 (가장자리를 넘으면 반대편으로 감아 이음매가 안 보인다)
-    base = t["floor"] if variant not in (3, 7) else t.get("floor3", t["floor"])
-    soft = lambda c: tuple((c[i] + base[i]) // 2 for i in range(3))
-    # 얼룩 수를 변형마다 다르게 (2~4) — 8장이 섞여 반복 무늬가 덜 보이게
-    for _ in range(2 + variant % 3):
-        cx, cy = rnd.randrange(64), rnd.randrange(64)
-        rx, ry = rnd.randrange(10, 20), rnd.randrange(6, 12)
-        col = soft(t["patch"]) if rnd.random() < 0.5 else soft(t["alt"])
-        for ox in (-64, 0, 64):
-            for oy in (-64, 0, 64):
-                d.ellipse([cx - rx + ox, cy - ry + oy, cx + rx + ox, cy + ry + oy], fill=col)
-    speckle(d, rnd, 90, [t["alt"], t["speck"], t["patch"]])
-    floor_pattern(d, t, variant, rnd)
+    base = ground_tex(t["key"], 0)
+    other = ground_tex(t["key"], variant - 1)
+    yy, xx = np.mgrid[0:64, 0:64]
+    # 가장자리 10 도트는 모든 변형이 같다 — 8장이 어떻게 섞여도 이음매가 없다
+    inner = np.minimum.reduce([xx, yy, 63 - xx, 63 - yy]) > 10 + (xx * 7 + yy * 13) % 5
+    lum = np.where(inner, other, base)
+    lo, hi = np.percentile(base, (22, 80))
+    rgb = np.empty((64, 64, 3), np.uint8)
+    rgb[:] = t["floor"]
+    # 대비는 낮게 — 바닥은 뒤로 물러난다
+    rgb[lum < lo] = [(a + b) // 2 for a, b in zip(t["floor"], t["alt"])]
+    rgb[lum > hi] = [(a + b) // 2 for a, b in zip(t["floor"], t["patch"])]
+    im = Image.fromarray(rgb)
+    floor_pattern(ImageDraw.Draw(im), t, variant, rnd)
     return im.convert("RGBA")
 
 
-# ---------------------------------------------------------------- 소품 (바닥선 y 61)
+# ---------------------------------------------------------------- 소품
 
-def p_tree(f, trunk, leaf, blossom=None, shape="round"):
-    f.p(trunk).r(30, 38, 34, 61)
-    f.p(trunk).g((26, 61), (38, 61), (34, 56), (30, 56))
-    if shape == "pine":
-        for y0, w in ((14, 6), (22, 10), (30, 14), (38, 17)):
-            f.p(leaf).g((32, y0 - 6), (32 + w, y0 + 8), (32 - w, y0 + 8))
-        return
-    if shape == "giant":
-        f.p(trunk).r(26, 30, 38, 61)
-        f.p(leaf).e(8, 4, 56, 36)
-        f.p(leaf).e(4, 16, 30, 40)
-        f.p(leaf).e(34, 16, 60, 40)
-        return
-    f.p(trunk).l((32, 42), (22, 30), w=3)
-    f.p(trunk).l((33, 40), (43, 28), w=3)
-    f.p(leaf).e(12, 10, 52, 40)
-    f.p(leaf).e(6, 20, 28, 40)
-    f.p(leaf).e(36, 18, 58, 40)
-    if blossom:
-        dots = f.flat(blossom)
-        rnd = random.Random(5)
-        for _ in range(26):
-            x, y = rnd.randrange(10, 55), rnd.randrange(12, 38)
-            dots.d1((x, y), (x + 1, y))
-
-
-def p_stone_lantern(f, col):
-    f.p(col).r(26, 57, 38, 61)
-    f.p(col).r(30, 40, 34, 57)
-    f.p(col).r(25, 33, 39, 41)
-    f.flat((250, 210, 120)).r(29, 35, 35, 39)
-    f.p(col).g((22, 33), (42, 33), (36, 26), (28, 26))
-    f.p(col).e(30, 22, 34, 27)
-
-
-def p_rock(f, col, cap=None):
-    f.p(col).e(16, 42, 48, 62)
-    f.p(col).e(24, 36, 42, 54)
-    if cap:
-        f.p(cap, shade=False).e(22, 35, 42, 44)
-
-
-def p_target(f):
-    f.p(WOOD).r(23, 46, 25, 61)
-    f.p(WOOD).r(39, 46, 41, 61)
-    f.p((236, 228, 210)).r(18, 18, 46, 48)
-    f.p((40, 36, 44), line=False).e(24, 24, 40, 42)
-    f.p(RED, line=False).e(28, 28, 36, 38)
-
-
-def p_wall(f, wall, roof):
-    f.p(wall).r(8, 38, 56, 61)
-    f.p(roof).g((4, 38), (60, 38), (56, 30), (8, 30))
-    tl = f.flat(ink(roof))
-    for x in range(10, 56, 6):
-        tl.l((x, 31), (x - 1, 37))
-
-
-def p_paper_lantern(f, col):
-    f.p(WOOD).r(31, 30, 33, 61)
-    f.p(WOOD).r(24, 22, 40, 24)
-    f.p(col).e(25, 24, 39, 42)
-    f.p((40, 34, 40)).r(28, 23, 36, 25)
-    f.p((40, 34, 40)).r(28, 41, 36, 43)
-    f.flat((255, 220, 150)).r(30, 29, 33, 37)
-
-
-def p_chimney(f):
-    f.p((150, 80, 66)).r(24, 26, 40, 61)
-    f.p((110, 60, 52)).r(22, 22, 42, 27)
-    m = f.flat((120, 64, 54))
-    for y in range(30, 60, 6):
-        m.l((24, y), (40, y))
-    f.p((190, 190, 200), shade=False).e(28, 8, 38, 18)
-    f.p((210, 210, 220), shade=False).e(33, 2, 42, 11)
-
-
-def p_bamboo(f, col):
-    for x, top in ((22, 6), (30, 2), (38, 10), (44, 16)):
-        f.p(col).r(x, top, x + 3, 61)
-        nd = f.flat(ink(col))
-        for y in range(top + 8, 61, 9):
-            nd.l((x, y), (x + 3, y))
-        f.p((110, 160, 70)).g((x + 3, top + 6), (x + 11, top + 3), (x + 4, top + 9))
-
-
-def p_bell(f):
-    f.p(WOOD).r(14, 14, 17, 61)
-    f.p(WOOD).r(47, 14, 50, 61)
-    f.p((120, 60, 40)).r(10, 10, 54, 15)
-    f.p((90, 120, 110)).g((24, 20), (40, 20), (43, 46), (21, 46))
-    f.p((90, 120, 110)).e(26, 16, 38, 24)
-    f.flat((140, 170, 150)).r(30, 30, 34, 36)
-
-
-def p_stupa(f, col):
-    f.p(col).r(22, 54, 42, 61)
-    for i, y in enumerate((44, 34, 24)):
-        w = 12 - i * 2
-        f.p(col).r(32 - w + 4, y + 4, 32 + w - 4, y + 10)
-        f.p(col).g((32 - w, y + 4), (32 + w, y + 4), (32 + w - 3, y), (32 - w + 3, y))
-    f.p(col).r(31, 12, 33, 24)
-
-
-def p_talisman_post(f):
-    f.p((120, 50, 40)).r(29, 10, 35, 61)
-    f.p((120, 50, 40)).r(25, 8, 39, 11)
-    for y in (16, 30, 44):
-        f.p((250, 222, 90)).r(26, y, 38, y + 9)
-        f.flat(RED).l((32, y + 1), (31, y + 4), (33, y + 7))
-
-
-def p_peach_tree(f):
-    p_tree(f, (120, 80, 60), (110, 170, 110), blossom=(255, 170, 160))
-
-
-def p_float_rock(f):
-    f.p((210, 230, 230), shade=False).e(12, 48, 52, 62)
-    f.p((130, 140, 150)).g((18, 30), (46, 30), (40, 50), (26, 52))
-    f.p((90, 160, 100)).e(18, 24, 46, 34)
-
-
-def p_banner(f, col):
-    f.p(IRON).r(30, 6, 32, 61)
-    f.p(GOLD).e(29, 3, 33, 7)
-    f.p(col).g((33, 9), (52, 9), (52, 34), (43, 29), (33, 34))
-    f.flat(GOLD).r(41, 15, 44, 22)
-
-
-def p_fountain(f):
-    f.p((170, 170, 180)).e(6, 44, 58, 62)
-    f.p((90, 150, 210), line=False).e(12, 46, 52, 56)
-    f.p((170, 170, 180)).r(28, 26, 36, 50)
-    f.p((170, 170, 180)).e(20, 22, 44, 30)
-    f.p((150, 210, 240), shade=False).e(29, 10, 35, 24)
-
-
-def p_barrel(f):
-    f.p(WOOD).e(20, 30, 44, 61)
-    f.p(WOOD).r(20, 34, 44, 57)
-    f.p(IRON, line=False).r(20, 38, 44, 39)
-    f.p(IRON, line=False).r(20, 52, 44, 53)
-
-
-def p_crate(f):
-    f.p((170, 120, 70)).r(16, 34, 48, 61)
-    x = f.flat((120, 80, 44))
-    x.l((16, 34), (48, 61))
-    x.l((48, 34), (16, 61))
-    x.r(16, 34, 48, 35)
-
-
-def p_bookshelf(f):
-    f.p((110, 70, 44)).r(12, 12, 52, 61)
-    for y in (16, 31, 46):
-        f.p((60, 36, 30), line=False).r(15, y, 49, y + 11)
-        rnd = random.Random(y)
-        x = 16
-        while x < 48:
-            w = rnd.choice((2, 3, 3, 4))
-            c = rnd.choice(((180, 60, 60), (70, 90, 170), (60, 140, 90), (220, 180, 80), (150, 80, 170)))
-            f.flat(c).r(x, y + rnd.randrange(0, 3), x + w - 1, y + 10)
-            x += w + 1
-
-
-def p_crystal(f, col):
-    for x, h, w in ((24, 22, 6), (34, 32, 7), (43, 18, 5)):
-        f.p(col).g((x - w, 61), (x - w, 61 - h + 6), (x, 61 - h), (x + w, 61 - h + 6), (x + w, 61))
-
-
-def p_candle(f):
-    f.p(GOLD).r(31, 22, 33, 58)
-    f.p(GOLD).e(24, 55, 40, 61)
-    f.p(GOLD).l((22, 30), (42, 30), w=2)
-    for x in (22, 32, 42):
-        f.p((240, 236, 220)).r(x - 1, 20 if x == 32 else 24, x + 1, 30)
-        f.flat((255, 200, 80)).r(x - 1, 15 if x == 32 else 19, x + 1, 19 if x == 32 else 23)
-
-
-def p_runestone(f):
-    f.p((120, 126, 140)).g((22, 61), (42, 61), (44, 20), (34, 10), (24, 16))
-    rn = f.flat((90, 200, 230))
-    rn.l((30, 22), (30, 44))
-    rn.l((30, 26), (36, 32))
-    rn.l((30, 34), (36, 40))
-
-
-def p_ice_spike(f):
-    for x, h, w in ((22, 28, 5), (32, 44, 6), (42, 24, 5)):
-        f.p((170, 220, 245)).g((x - w, 61), (x, 61 - h), (x + w, 61))
-
-
-def p_mushroom(f):
-    f.p((236, 226, 200)).r(28, 34, 36, 61)
-    f.p((200, 60, 60)).e(12, 14, 52, 40)
-    f.p((200, 60, 60)).r(12, 28, 52, 36)
-    dots = f.flat((250, 240, 230))
-    for x, y in ((20, 22), (32, 18), (42, 24), (26, 30), (38, 31)):
-        dots.r(x, y, x + 2, y + 2)
-
-
-def p_stump(f):
-    f.p((120, 82, 50)).r(18, 42, 46, 61)
-    f.p((170, 130, 80)).e(18, 37, 46, 47)
-    f.flat((130, 90, 56)).e(26, 40, 38, 44)
-    f.p((70, 130, 60)).e(40, 50, 50, 61)
-
-
-def p_bush(f, col):
-    f.p(col).e(10, 36, 34, 61)
-    f.p(col).e(26, 30, 54, 61)
-    f.flat((220, 90, 140)).r(20, 42, 21, 43)
-    f.flat((220, 90, 140)).r(40, 38, 41, 39)
-
-
-def p_cannon(f):
-    f.p(WOOD).r(16, 48, 44, 56)
-    f.p(IRON).e(14, 50, 26, 62)
-    f.p(IRON).e(34, 50, 46, 62)
-    f.p(IRON).g((20, 46), (48, 30), (52, 36), (26, 52))
-    f.flat(BLACK).e(47, 30, 53, 36)
-
-
-# ---------------------------------------------------------------- 맵 10 (기획서 맵 표 순서)
 
 THEMES = [
     dict(key="snow_sakura", name="벚꽃 설산", floor=(112, 118, 150), alt=(102, 108, 142), patch=(128, 136, 168), speck=(140, 148, 180),
          pattern="none", dots="petals", detail=(226, 150, 184),
-         props={"sakura": lambda f: p_tree(f, (110, 70, 60), (236, 160, 196), blossom=(255, 214, 230)),
-                "stone_lantern": lambda f: p_stone_lantern(f, (150, 150, 160)),
-                "snow_rock": lambda f: p_rock(f, (110, 116, 136), cap=(236, 240, 250))}),
+         props=("sakura", "stone_lantern", "snow_rock")),
     dict(key="palace_range", name="궁궐 활터", floor=(150, 122, 86), alt=(138, 112, 80), patch=(162, 134, 96), speck=(170, 142, 102),
          pattern="none", dots="pebbles", detail=(140, 114, 82),
-         props={"target": p_target,
-                "palace_wall": lambda f: p_wall(f, (196, 90, 70), (60, 64, 74)),
-                "pine": lambda f: p_tree(f, (110, 70, 50), (70, 120, 80), shape="pine")}),
+         props=("target", "palace_wall", "pine")),
     dict(key="moon_roof", name="달밤 기와지붕", floor=(56, 62, 98), alt=(46, 52, 84), patch=(64, 70, 108), speck=(70, 80, 118),
          pattern="roof", dots=None, detail=(80, 90, 130),
-         props={"red_lantern": lambda f: p_paper_lantern(f, (210, 60, 60)),
-                "chimney": p_chimney,
-                "blue_lantern": lambda f: p_paper_lantern(f, (90, 120, 200))}),
+         props=("red_lantern", "chimney", "blue_lantern")),
     dict(key="bamboo_temple", name="대나무 산사", floor=(74, 100, 66), alt=(66, 90, 60), patch=(84, 112, 72), speck=(92, 120, 78),
          pattern="none", dots="leaves", detail=(130, 156, 90),
-         props={"bamboo": lambda f: p_bamboo(f, (110, 160, 80)),
-                "temple_bell": p_bell,
-                "stupa": lambda f: p_stupa(f, (150, 150, 140))}),
+         props=("bamboo", "temple_bell", "stupa")),
     dict(key="mist_realm", name="안개 선계", floor=(96, 140, 132), alt=(88, 130, 124), patch=(110, 154, 146), speck=(124, 168, 158),
          pattern="cloud", dots=None, detail=(170, 210, 200),
-         props={"talisman_post": p_talisman_post, "peach_tree": p_peach_tree, "float_rock": p_float_rock}),
+         props=("talisman_post", "peach_tree", "float_rock")),
     dict(key="castle_square", name="성채 광장", floor=(108, 106, 116), alt=(94, 92, 102), patch=(118, 116, 126), speck=(124, 122, 132),
-         pattern="cobble", dots=None, detail=(150, 148, 156),
-         props={"banner": lambda f: p_banner(f, (60, 90, 180)), "fountain": p_fountain, "barrel": p_barrel}),
+         pattern="none", dots=None, detail=(150, 148, 156),
+         props=("banner", "fountain", "barrel")),
     dict(key="mage_library", name="마탑 서고", floor=(80, 58, 110), alt=(70, 50, 98), patch=(88, 66, 120), speck=(92, 70, 124),
          pattern="carpet", dots=None, detail=(160, 128, 66),
-         props={"bookshelf": p_bookshelf, "crystal": lambda f: p_crystal(f, (150, 120, 230)), "candelabra": p_candle}),
+         props=("bookshelf", "crystal", "candelabra")),
     dict(key="glacier_fjord", name="빙하 피오르", floor=(96, 140, 170), alt=(88, 130, 160), patch=(112, 156, 186), speck=(124, 168, 196),
          pattern="ice", dots=None, detail=(170, 210, 230),
-         props={"runestone": p_runestone, "ice_spike": p_ice_spike,
-                "snow_pine": lambda f: p_tree(f, (90, 70, 60), (90, 130, 140), shape="pine")}),
+         props=("runestone", "ice_spike", "snow_pine")),
     dict(key="giant_forest", name="거목 숲", floor=(52, 86, 48), alt=(46, 78, 44), patch=(60, 96, 54), speck=(66, 104, 58),
          pattern="none", dots="tufts", detail=(90, 136, 70),
-         props={"mushroom": p_mushroom, "stump": p_stump, "vine_bush": lambda f: p_bush(f, (60, 120, 60))}),
+         props=("mushroom", "stump", "vine_bush")),
     dict(key="skull_deck", name="해골섬 갑판", floor=(112, 78, 52), alt=(96, 66, 44), patch=(122, 86, 58), speck=(126, 90, 60),
-         pattern="planks", dots=None, detail=(80, 60, 44),
-         props={"cannon": p_cannon, "barrel": p_barrel, "crate": p_crate}),
+         pattern="none", dots=None, detail=(80, 60, 44),
+         props=("cannon", "barrel", "crate")),
 ]
 
 
@@ -421,10 +212,49 @@ def mute(im):
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
-def prop_img(fn, k):
-    f = Fig(k)
-    fn(f)
-    return mute(render(f, shadow_cx=32, shadow_w=13))
+def prop_img(name, k, old):
+    """ComfyUI 소품 원화 → 도트. 크기는 지금 게임에 있는 그림의 상자(old)를 따른다."""
+    rgb, fg = lifted("prop_" + name)
+    if name in CROP:
+        x0, y0, x1, y1 = CROP[name]
+        h, w = fg.shape
+        keep = np.zeros_like(fg)
+        keep[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)] = True
+        fg = fg & keep
+    if name == "temple_bell":                      # 틀 안에 갇힌 흰 바탕
+        fg = fg & ~(rgb.astype(int).min(-1) > 235)
+    # 원화가 그린 회색 바닥 그림자: 바탕에 닿은 무채색만 뺀다 (물체는 짙은 외곽선이 막는다)
+    c = rgb.astype(int)
+    gray = (c.max(-1) - c.min(-1) < 22) & (c.min(-1) > 90)
+    gray[:int(np.nonzero(fg)[0].mean())] = False
+    if name == "runestone":                        # 돌 자체가 회색이다
+        gray[:] = False
+    flood = Image.new("L", (fg.shape[1] + 2, fg.shape[0] + 2), 255)
+    flood.paste(Image.fromarray((~fg | gray).astype(np.uint8) * 255), (1, 1))
+    ImageDraw.floodfill(flood, (0, 0), 128)
+    fg = fg & (np.array(flood)[1:-1, 1:-1] != 128)
+    ys, xs = np.nonzero(fg)
+    src = Image.fromarray(np.dstack([rgb, fg.astype(np.uint8) * 255]), "RGBA").crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    side = int(round(W * k))
+    x0, y0, x1, y1 = (v // UP for v in old.getbbox())
+    bw, bh = min(side - 2, int((x1 - x0) * 1.25)), y1 - y0
+    r = min(bw / src.width, bh / src.height)
+    small = src.convert("RGBa").resize((max(1, round(src.width * r)) , max(1, round(src.height * r))), Image.BOX).convert("RGBA")
+    a = np.array(small)
+    solid = a[..., 3] > 110
+    col = np.array(small.convert("RGB").quantize(14, dither=Image.NONE).convert("RGB"))
+    body = np.dstack([col, solid.astype(np.uint8) * 255])
+    pad = np.pad(body, ((1, 1), (1, 1), (0, 0)))
+    m = pad[..., 3] > 0
+    ring = dilate(m) & ~m
+    pad[ring] = (*BLACK, 255)
+    art = mute(Image.fromarray(pad.astype(np.uint8), "RGBA"))
+    im = Image.new("RGBA", (side, side))
+    foot = y1                                      # 바닥선도 그대로
+    sw = int(art.width * 0.32)
+    ImageDraw.Draw(im).ellipse([side // 2 - sw, foot - 3, side // 2 + sw, foot], fill=(20, 16, 26, 90))
+    im.alpha_composite(art, (max(0, (side - art.width) // 2), max(0, foot - art.height)))
+    return im
 
 
 def lineup(t, tiles, props, hero):
@@ -454,25 +284,17 @@ def write_scale(keys):
         json.dump(table, fp, ensure_ascii=False, indent=1, sort_keys=True)
 
 
-def clear_pngs(folder):
-    if os.path.isdir(folder) is False:
-        return
-    for f in os.listdir(folder):
-        if f.startswith(("deco_", "tile_stage_")) and (f.endswith(".png") or f.endswith(".png.meta")):
-            os.remove(os.path.join(folder, f))
-
-
 def main():
     preview_only = "--preview" in sys.argv
     os.makedirs(PREVIEW_DIR, exist_ok=True)
-    if not preview_only:
-        clear_pngs(DST)
-
     heroes = ["shiba", "jindo", "akita", "chow", "pug", "shepherd", "poodle", "husky", "beagle", "dachshund"]
     thumbs = []
     for n, t in enumerate(THEMES, start=1):
         tiles = [tile(t, v) for v in range(1, TILE_VARIANTS + 1)]
-        props = {k: prop_img(fn, BIG.get(k, 1.25)) for k, fn in t["props"].items()}
+        props = {}
+        for k in t["props"]:
+            old = Image.open(os.path.join(DST, t["key"], "deco_%s.png" % k)).convert("RGBA")
+            props[k] = prop_img(k, BIG.get(k, 1.25), old)
         hp = os.path.join(ROOT, r"Assets\_Art\Sprites", "dog_%s_idle.png" % heroes[n - 1])
         hero = Image.open(hp).convert("RGBA") if os.path.exists(hp) else None
         prev = lineup(t, tiles, props, hero)
@@ -482,7 +304,6 @@ def main():
         if not preview_only:
             out = os.path.join(DST, t["key"])
             os.makedirs(out, exist_ok=True)
-            clear_pngs(out)
             for i, im in enumerate(tiles, start=1):
                 big(im, UP).save(os.path.join(out, "tile_stage_%d.png" % i))
             for k, im in props.items():

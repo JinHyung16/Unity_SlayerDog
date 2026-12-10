@@ -25,8 +25,58 @@ KINDS = {
     "backdrop": ("2d_Dot_UI_SkillTree_Backdrop",
                  "pixel art, ", ", seen straight on, dark and calm, low contrast, background for a game menu",
                  "text, letters, watermark, character, person, ui, frame, border, bright, planet, horizon, ground"),
+    # 맵 소품 · 바닥 결 — build_stage.py 가 읽는다
+    "prop": ("2d_Dot_Stage_Prop",
+             "pixel art, ",
+             ", 2d top-down rpg map prop, single object, front view, whole object visible, centered, thick dark outline, "
+             "plain white background",
+             "photo, 3d render, isometric room, text, letters, watermark, multiple objects, sprite sheet, grid, collection, "
+             "ui, border, frame, person, character, animal, scenery, landscape, colored background, cropped"),
+    "ground": ("2d_Dot_Stage_Ground",
+               "top down close up texture of ",
+               ", seen from directly above, flat, evenly lit, uniform, fills the whole image",
+               "perspective, horizon, sky, object, character, person, building, text, watermark, border, frame, vignette"),
 }
 ITEMS = {
+    "prop_sakura": ("prop", "a cherry blossom tree in full pink bloom with a dark trunk"),
+    "prop_stone_lantern": ("prop", "a tall slim japanese toro stone lantern with a pagoda roof cap on a pillar"),
+    "prop_snow_rock": ("prop", "a grey boulder capped with white snow"),
+    "prop_target": ("prop", "an archery target board with red rings on a wooden stand"),
+    "prop_palace_wall": ("prop", "a short section of korean palace wall, red plaster with dark tiled roof"),
+    "prop_pine": ("prop", "a dark green pine tree"),
+    "prop_red_lantern": ("prop", "one red paper lantern hanging on a short wooden post, nothing else"),
+    "prop_blue_lantern": ("prop", "a blue paper lantern on a wooden post"),
+    "prop_chimney": ("prop", "a red brick chimney with a small puff of smoke"),
+    "prop_bamboo": ("prop", "three thick bamboo stalks with leaves growing from the ground, no pot"),
+    "prop_temple_bell": ("prop", "a bronze temple bell hanging in a wooden frame"),
+    "prop_stupa": ("prop", "a stone buddhist pagoda with five tiers"),
+    "prop_talisman_post": ("prop", "one single thick wooden stake wrapped with a yellow paper seal"),
+    "prop_peach_tree": ("prop", "a round peach tree with pink peaches"),
+    "prop_float_rock": ("prop", "a floating rock island with green moss and white mist under it"),
+    "prop_banner": ("prop", "a tall blue flag on a thin wooden pole, flag only"),
+    "prop_fountain": ("prop", "a round stone water fountain"),
+    "prop_barrel": ("prop", "a wooden barrel with iron hoops"),
+    "prop_bookshelf": ("prop", "a tall wooden bookshelf full of colorful books"),
+    "prop_crystal": ("prop", "three tall pointed purple crystal shards standing upright"),
+    "prop_candelabra": ("prop", "a golden standing candelabra with three lit candles"),
+    "prop_runestone": ("prop", "a tall grey viking runestone with glowing blue runes"),
+    "prop_ice_spike": ("prop", "three tall sharp icicle shards sticking up from the ground, pale blue"),
+    "prop_snow_pine": ("prop", "a pine tree covered in snow"),
+    "prop_mushroom": ("prop", "a giant red mushroom with white spots"),
+    "prop_stump": ("prop", "a mossy tree stump"),
+    "prop_vine_bush": ("prop", "a low round shrub bush, no trunk"),
+    "prop_cannon": ("prop", "an old iron pirate ship cannon on a wooden carriage, side view"),
+    "prop_crate": ("prop", "a wooden cargo crate"),
+    "ground_snow_sakura": ("ground", "fresh white snow surface, soft bumps"),
+    "ground_palace_range": ("ground", "bare dry sandy dirt soil"),
+    "ground_moon_roof": ("ground", "dark blue slate surface, rough stone grain"),
+    "ground_bamboo_temple": ("ground", "short green grass lawn"),
+    "ground_mist_realm": ("ground", "soft white mist and clouds over teal water"),
+    "ground_castle_square": ("ground", "large irregular cobblestones"),
+    "ground_mage_library": ("ground", "purple velvet fabric"),
+    "ground_glacier_fjord": ("ground", "smooth glacier ice with a few thin cracks"),
+    "ground_giant_forest": ("ground", "forest soil covered in moss and small leaves"),
+    "ground_skull_deck": ("ground", "old wood plank grain, vertical boards"),
     "bone": ("icon", "a single white skeleton leg bone with two round knobs at each end, diagonal, object only"),
     "meat": ("icon", "a fried chicken drumstick with a white bone sticking out, golden brown meat"),
     "magnet": ("icon", "a red horseshoe magnet with silver tips"),
@@ -99,6 +149,8 @@ def ui_graph(key, seed, batch):
                "strength_model": LORA_STRENGTH, "strength_clip": LORA_STRENGTH}}
     g["2"]["inputs"]["clip"] = g["3"]["inputs"]["clip"] = ["12", 1]
     g["5"]["inputs"]["model"] = ["12", 0]
+    if ITEMS[key][0] == "ground":     # 바닥은 LoRA 를 끈다 — 켜면 무엇을 시켜도 벽돌 줄이 나온다
+        g["12"]["inputs"].update(strength_model=0.0, strength_clip=0.0)
     return g
 
 

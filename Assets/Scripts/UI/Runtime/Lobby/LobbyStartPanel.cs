@@ -156,7 +156,7 @@ namespace Jinhyeong_UI.Lobby
             {
                 return;
             }
-            Sprite s = Resources.Load<Sprite>(RunSelection.CurrentHero.PortraitPath);
+            Sprite s = Resources.Load<Sprite>(RunSelection.CurrentHero.PortraitPath.Replace("portrait_", "full_"));     // 카드는 얼굴, 시작 탭은 전신
             _portrait.sprite = s;
             _portrait.enabled = s != null;
         }
